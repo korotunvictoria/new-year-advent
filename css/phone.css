@@ -1,0 +1,306 @@
+/* Управление трассой. Размеры в CSS-пикселях, камера рассчитывается в day-01.js. */
+#app #day-window #d1-gift .gesture-help {display:none}
+#app #day-window #d1-gift[data-handheld=true] {
+ & .game {gap:8px;min-height:0;justify-content:center}
+ & :is(.field,.controls,.controls button) {touch-action:none;user-select:none;-webkit-user-select:none}
+ & .controls {display:flex;width:100%;gap:8px;justify-content:flex-start}
+ & .controls button.ui-button {min-height:56px;min-width:0;width:clamp(56px,19vw,96px);padding:8px;margin:0}
+ & .controls #d1-jump {margin-left:auto;width:clamp(124px,40vw,184px);gap:8px}
+ & .controls kbd {display:none}
+ & .controls svg {width:28px;height:28px}
+ & .gift-header {display:flex;align-items:center;gap:8px}
+ & .gift-header .hud {gap:8px;flex:1;justify-content:center}
+ & .gift-header .sound-control {margin:0}
+ & .gesture-help {display:block;position:absolute;top:8px;max-width:calc(100% - 16px);padding:8px 16px;background:rgb(255 244 227/.96);border-radius:16px;text-align:center;font-size:16px;line-height:20px;pointer-events:none}
+ & .countdown-mark {width:64px;height:64px;font-size:32px}
+}
+@media(orientation:portrait) {
+ #app #day-window #d1-gift[data-handheld=true] .gift-header {flex-wrap:wrap}
+ #app #day-window #d1-gift[data-handheld=true] .gift-header .heading {flex:1 0 100%}
+}
+@media(max-width:375px),(orientation:landscape) and (max-width:720px) {
+ #app #day-window #d1-gift[data-handheld=true] {
+  & .timer-icon {display:none}
+  & .readout img {width:24px;height:24px}
+  & .hud .ui-number {font-size:20px}
+  & .controls #d1-jump svg {display:none}
+ }
+}
+@media(max-height:450px) and (orientation:landscape) {
+ #app #day-window #d1-gift[data-handheld=true] .controls button.ui-button {min-height:48px;height:48px}
+}
+/* Офис. Панель масштаба остаётся на месте при перетаскивании. */
+#app #day-window #day-02 {
+ & .office-viewport {touch-action:none;user-select:none;-webkit-user-select:none}
+ & .search-review.side-tools {flex-direction:row}
+ & .side-tools .zoom-controls {flex-direction:column;width:48px;flex-wrap:nowrap}
+ & .zoom-controls {min-height:48px}
+ & .zoom-button {width:48px;height:48px;padding:8px}
+ & .answer-actions {max-width:100%}
+ & .answer-actions button {padding:8px;line-height:20px}
+ & .timer-readout {min-width:0}
+}
+@media(orientation:portrait) {
+ #app #day-window #day-02 .hud {justify-content:space-between}
+ #app #day-window #day-02 .photo-background img {object-position:left center}
+ #app #day-window #day09[data-view=question] {
+  & .preview-content {min-height:min-content;flex:1 0 auto;height:auto}
+  & .question-columns {gap:16px}
+  & .player-stage {grid-template-columns:minmax(0,1fr) minmax(124px,1fr)}
+  & .player-controls .ui-button {width:100%;padding-inline:8px}
+  & #answer-feedback {font:600 16px/20px var(--font-body);text-align:center}
+  & #answers :is(.answer-title,.answer-artist,.answer-label) {white-space:normal;line-height:20px;font-size:16px;overflow-wrap:anywhere}
+  & #play {height:48px;width:48px;min-width:48px;padding:0}
+ }
+}
+@media(orientation:portrait) and (max-height:700px) {
+ #app #day-window #day09 .player-visual {max-width:clamp(72px,16vh,144px)}
+}
+
+/* Портретная шапка. Крестик всегда у названия, счёт и управление под ним. */
+@media(orientation:portrait) {
+ #app #day-window #d1-gift[data-handheld=true] .gift-header {
+  display:grid;grid-template-columns:minmax(0,1fr) 48px 48px;
+  & .heading {grid-area:1/1/2/3}
+  & .close-control {grid-area:1/3}
+  & .hud {grid-area:2/1;min-width:0;justify-content:flex-start}
+  & .hud .ui-number {font-size:24px;line-height:32px}
+  & .readout {gap:4px}
+  & .readout img {width:32px;height:32px}
+  & .game-sound {grid-area:2/2}
+  & .pause-slot {grid-area:2/3}
+ }
+ #app #day-window #day-02[data-view=cover] .screen-copy {margin-top:16px}
+ #app #day-window #day-02 .window-header .hud {gap:8px}
+ #app #day-window :is(#day06,#day09):not([data-view=question]) :is(#start,#again) {width:100%}
+ #app #day-window #day09 #answer-feedback {top:0!important}
+ #app #day-window #day09 #answers span {top:0!important;left:0!important}
+ #app #day-window #day09 .player-visual {width:min(100%,22dvh)}
+ #app #day-window #day09 .question-hud {gap:4px}
+ #app #day-window #day09 .progress-dots {gap:6px}
+ #app #day-window #day09 .progress-dots i {width:6px;height:6px}
+ #app #day-window #day09 .question-stage {background-position:14% center}
+ #app #day-window :is(#day06,#day09)[data-view=question] .window-header {grid-template-columns:minmax(0,1fr) 48px}
+ #app #day-window :is(#day06,#day09)[data-view=question] .question-hud {grid-area:2/1/3/3;justify-self:end}
+ #app #day-window #day09 #question-heading {grid-area:2/1}
+}
+@media(orientation:portrait) and (max-width:379px) {
+ #app #day-window :is(#day06,#day09)[data-view=question] #window-title,
+ #app #day-window #d1-gift .gift-header .ui-title {font-size:24px;line-height:28px}
+ #app #day-window #day09 .player-visual {max-width:14dvh}
+ #app #day-window #day09[data-view=question] #answers .answer-option {padding:4px 8px}
+}
+@media(orientation:portrait) and (max-height:700px) {
+ #app #day-window #day09[data-view=question] .question-columns {gap:8px}
+ #app #day-window #day09[data-view=question] #answers .answer-option {padding:4px 8px}
+ #app #day-window #day09[data-view=question] #answers .answer-option span {line-height:18px}
+}
+@media(orientation:portrait) and (max-height:600px) {
+ #app #day-window #day09[data-view=question] #window-title {font-size:20px;line-height:24px}
+ #app #day-window #day09 .player-visual {max-width:72px}
+ #app #day-window #day09 #question-hud {display:flex;flex-direction:row-reverse;gap:8px}
+}
+@media(orientation:landscape) and (max-height:450px) {
+ #app #day-window #day09 .question-columns {grid-template-columns:140px minmax(0,1fr);gap:8px}
+ #app #day-window #day09 .player-visual {width:min(38dvh,100%)}
+ #app #day-window #day09 #answers .answer-option {padding:4px 8px}
+ #app #day-window #day09 .player-stage {justify-content:center;gap:8px}
+ #app #day-window #day09 #play {width:48px;height:48px;min-width:48px;padding:0}
+ #app #day-window #day09 #answer-feedback {text-align:center;font:600 16px/20px var(--font-body)}
+}
+/* Галереи и рецепт. Подписи и действия образуют одну группу с картинкой. */
+.day05-flake-area,.recipe-content {touch-action:pan-y pinch-zoom}
+#app #day-window #d10-canvas[data-photo=true] {touch-action:none}
+@media(orientation:portrait) {
+ #app #day-window .day03-gallery {align-content:center;gap:16px}
+ #app #day-window .day03-gallery-stage {grid-template-columns:48px 1fr 48px;row-gap:16px}
+ #app #day-window .day03-gallery-frame {grid-column:1/-1;max-height:none;outline:0}
+ #app #day-window .day03-gallery-nav:last-child {grid-column:3}
+ #app #day-window .day03-gallery-info {grid-area:stage;align-self:end;justify-self:stretch;margin-inline:56px;flex-direction:column;justify-content:center;gap:0;text-align:center}
+ #app #day-window .day03-gallery {grid-template-areas:"intro" "stage" "actions";grid-template-rows:auto auto auto}
+ #app #day-window .day03-gallery-stage {grid-template-rows:auto 72px;align-items:center}
+ #app #day-window .day03-gallery-info {height:72px}
+ #app #day-window .day03-gallery-info p {white-space:normal}
+ #app #day-window .day05-flake-area {min-height:112px}
+ #app #day-window .day05-actions .ui-button {width:100%}
+ #app #day-window[data-activity=day-07] .recipe-content {flex:0 0 auto}
+ #app #day-window[data-activity=day-07] .window-footer {margin-top:0}
+ #app #day-window[data-activity=day-07] .window-footer #d7-download {width:100%}
+ #app #day-window #day08 .d8-question {justify-content:safe center;gap:16px}
+ #app #day-window #day08 .d8-choice-content {text-align:left}
+ #app #day-window #day08 .d8-answers .ui-choice {min-height:48px}
+ #app #day-window #day-10 .d10-preview-column #d10-download {width:100%}
+ #app #day-window #day-10 .d10-field input {font-size:16px}
+ #app #day-window #day-10 .d10-preview-space:has(canvas[tabindex="0"]) canvas {touch-action:none}
+ #app #day-window #day-04 .bottom-zone {min-height:0;align-items:center}
+ #app #day-window #day-04 .question-scene {flex:1 0 200px}
+ #app #day-window #day-04 #d4-statement {font:600 20px/28px var(--font-body)}
+ #app #day-window #day-04 #d4-content {gap:16px}
+ #app #day-window #day-04 .game-answer {height:56px}
+ #app #day-window #day-04 .answer-options {height:56px}
+}
+@media(orientation:portrait) and (max-height:700px) {
+ #app #day-window .day03-gallery,#app #day-window .day03-gallery-stage {gap:8px}
+ #app #day-window #day-04 #d4-content {gap:8px}
+ #app #day-window #day-04 #d4-statement {font-size:16px;line-height:20px}
+ #app #day-window #day-04 .question-scene {flex-basis:148px}
+ #app #day-window #day-04 .explanation {line-height:20px}
+ #app #day-window[data-activity=day-07] .window-content {gap:8px}
+ #app #day-window #day08 .d8-question {gap:8px;padding:8px}
+}
+/* Находки и настройки */
+@media (orientation:portrait) and (max-width:559px) {
+ #app #findings {padding:16px;gap:8px}
+ #app #findings .window-header {display:flex;flex-wrap:nowrap;gap:8px}
+ #app #findings-title {flex:1 1 auto}
+ #app #findings-count {font-size:20px;line-height:24px;white-space:nowrap}
+ #app #findings .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #app #findings .gift-card {min-width:0;padding:8px;gap:8px}
+ #app #findings .gift-card .ui-button {min-width:0;width:100%;min-height:48px;padding:8px}
+ #app #findings .gift-card h2 {min-height:0}
+ #app #settings .setting {padding:8px 16px}
+ #app #settings .settings-grid {gap:16px}
+}
+@media(orientation:portrait) and (max-width:360px) {
+ #app #findings,#app #settings {padding:8px}
+ #app #settings .setting {padding:8px}
+ #app #settings .settings-grid {gap:8px}
+ #app #findings h1 {font-size:24px;line-height:32px}
+ #app #findings .gift-card h2 {overflow-wrap:anywhere}
+}
+
+@media(orientation:portrait) {
+ #app #day-window[data-activity=day-04] {overflow:hidden}
+ #app #day-window #day-04 #d4-window {place-items:start;display:block;overflow-y:auto;overflow-anchor:none}
+ #app #day-window #day-04 #d4-content {height:auto;min-height:100%;transform:none}
+ #app #day-window #day-04 .bottom-zone {height:auto;flex:none;min-height:0}
+ #app #day-window #day-04 .question-scene {flex:1 0 auto;min-height:152px}
+ #app #day-window #day-04 .feedback {height:auto}
+ #app #day-window #day-04 #d4-panel {min-height:min-content}
+ #app #day-window[data-activity=day-07] .window-content {justify-content:flex-start;translate:none;transform:none}
+ #app #day-window[data-activity=day-07] .recipe-content {margin-block:auto}
+ #app #day-window[data-activity=day-10] {justify-content:flex-start}
+ #app #day-window[data-activity=day-10] #day-10 {flex:none}
+}
+@media(orientation:portrait) and (max-height:650px) {
+ #app #day-window #day-04 #d4-title,
+ #app #day-window[data-activity=day-07] #d7-recipe-title,
+ #app #day-window #day-10 #d10-title,
+ #app #day-window:has(.day05-gallery) #day-title {font-size:24px;line-height:28px}
+ #app #day-window[data-activity=day-07] {padding:8px}
+ #app #day-window #day-04 #d4-panel {padding:8px}
+ #app #day-window #day-04 .question-scene {min-height:120px}
+ #app #day-window #day-04 .verdict {font-size:20px;line-height:24px}
+}
+
+/* Отдельная строка закрытия на самых низких горизонтальных экранах. */
+@media(orientation:landscape) and (max-height:450px) {
+ #app #day-window #d1-gift > .heading.photo-title {width:fit-content;max-width:calc(100% - 96px);border-radius:16px;background:rgb(255 244 227/.92);padding:8px 16px;translate:-16px 0}
+ #app #day-window #d1-gift :is(.cover-panel,.result-panel) {background:rgb(255 244 227/.94)}
+ #app #day-window #day-02[data-view=cover] .screen-panel {width:72%}
+}
+@media(orientation:landscape) and (max-height:380px) {
+ #app #day-window #day-02[data-photo=true] .photo-screen {padding:64px 16px 8px;align-items:flex-end}
+ #app #day-window #day-02[data-photo=true] .close-control {top:8px}
+ #app #day-window #day-02[data-photo=true] .screen-panel {padding:8px 16px}
+ #app #day-window #day-02[data-view=cover] .screen-panel {width:100%}
+ #app #day-window #day-02[data-photo=true] .screen-panel .ui-title {font-size:24px;line-height:28px}
+ #app #day-window #day-02[data-photo=true] .screen-copy p {line-height:20px}
+ #app #day-window #day-02 .timer-setting {margin:0}
+ #app #day-window #day-02 .screen-actions {margin-top:8px}
+ #app #day-window #d1-gift :is(.cover-panel,.result-panel) {gap:8px;padding:8px 16px}
+ #app #day-window #d1-gift .cover-intro {gap:8px}
+ #app #day-window #d1-gift .cover-intro p {line-height:20px}
+ #app #day-window #d1-gift .heading.photo-title .ui-title {font-size:24px;line-height:28px}
+ #app #day-window #d1-gift .gesture-help {padding:8px;top:0}
+ #app #day-window #d1-gift .countdown-mark {translate:0 16px;width:48px;height:48px;font-size:24px}
+}
+@media(orientation:portrait) {
+ #app #day-window #day08 .d8-question-header {position:static}
+ #app #day-window #day08 .d8-nav {position:static}
+ #app #day-window[data-activity=day-10] {overflow-anchor:none}
+ #app #day-window[data-activity=day-07] {overflow-anchor:none}
+}
+@media(orientation:portrait) and (max-height:620px) {
+ #app #day-window[data-activity=day-07] .recipe-content .ingredient-map {min-height:272px}
+ #app #day-window[data-activity=day-07] .recipe-content .ingredient-name,
+ #app #day-window[data-activity=day-07] .recipe-content .ingredient-amount,
+ #app #day-window[data-activity=day-07] .recipe-content .step-copy {line-height:20px}
+ #app #day-window[data-activity=day-07] .recipe-intro {line-height:20px}
+}
+
+/* Все названия в двух рядах на невысоком телефоне. */
+@media(orientation:landscape) and (min-width:560px) and (max-height:370px) {
+ #app #findings {inset:0 8px;padding:0 8px;gap:0;border:0}
+ #app #findings .window-header {height:44px;min-height:44px;gap:8px}
+ #app #findings .window-header .close-control {height:44px;min-height:44px}
+ #app #findings .cards {grid-template-rows:repeat(2,minmax(0,1fr));gap:4px 8px}
+ #app #findings .gift-card {border:0;padding:0;gap:0;display:grid;grid-template-rows:20px minmax(0,1fr) 48px;grid-template-columns:minmax(0,1fr)}
+ #app #findings .gift-card h2 {height:auto;min-height:0;margin-bottom:8px;line-height:20px}
+ #app #findings .gift-card .ui-button {height:48px;width:100%;padding:8px;min-width:0;margin:0}
+}
+@media(orientation:landscape) and (max-width:740px) {
+ #app #day-window #day-02[data-photo=false] {padding:8px;gap:8px}
+ #app #day-window #day-02[data-photo=false] .window-header {gap:8px;flex-wrap:nowrap}
+ #app #day-window #day-02[data-photo=false] .hud {gap:8px;flex:0 0 auto;order:0;flex-wrap:nowrap}
+ #app #day-window #day-02[data-photo=false] #d2-window-title {font-size:24px;line-height:28px}
+ #app #day-window #day-02[data-photo=false] .ui-number {font-size:24px;line-height:32px}
+ #app #day-window #day-02[data-photo=false] .readout {gap:4px}
+ #app #day-window #day-02[data-photo=false] .readout img {width:32px;height:32px}
+ #app #day-window #day-02[data-photo=false] .answer-actions button {white-space:normal}
+ #app #day-window #day09[data-view=question] .question-columns {grid-template-columns:124px minmax(0,1fr)!important;gap:8px}
+ #app #day-window #day09[data-view=question] #answers .answer-option {padding-inline:4px}
+ #app #day-window #day09 #answers :is(.answer-title,.answer-artist) {white-space:normal}
+ #app #day-window #day09 .player-controls .ui-button {width:100%;padding:8px}
+ #app #day-window #day09 .player-controls {width:100%}
+ #app #day-window #day08 .d8-story {grid-template-columns:35% 65%;row-gap:16px;padding:8px 16px}
+ #app #day-window #day08 .d8-story-header .ui-title {font-size:24px;line-height:28px}
+ #app #day-window #day08 .d8-story-glass {padding:8px 16px;background:rgb(255 244 227/.94)}
+ #app #day-window #day08 .d8-story-text p {line-height:20px}
+ #app #day-window #day08 .d8-story-footer {padding-right:8px}
+ #app #day-window #day08 .d8-story-footer .ui-button {padding:8px;white-space:normal}
+}
+@media(orientation:landscape) and (max-height:380px) {
+ #app #day-window #day-02[data-photo=true] .screen-actions {display:flex;flex-wrap:nowrap;gap:8px}
+ #app #day-window #day-02[data-photo=true] .screen-actions .ui-button {white-space:normal;line-height:20px;flex:1 1 0;min-height:48px;height:auto}
+ #app #day-window #day-02[data-photo=true] .screen-panel h2 {font-size:24px;line-height:28px}
+ #app #day-window #day-02[data-view=pause] .screen-panel {align-self:flex-end}
+ #app #day-window #day-02[data-view=confirm] .screen-panel {max-width:100%}
+}
+
+/* В портрете иллюстрация занимает полосу между заголовком и описанием результата. */
+@media(orientation:portrait) {
+ #app #day-window #day08 .d8-story:not([hidden]) {
+   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(min(35vw,20dvh),1fr) auto auto;
+   background:var(--paper);border-radius:16px;isolation:isolate
+ }
+ #app #day-window #day08 .d8-story-header {grid-area:1/1;align-self:start;margin:0;padding:0 0 8px}
+ #app #day-window #day06[data-view=question] .film-frame {width:min(100%,var(--mobile-frame,52dvh))!important}
+ #app #day-window #day08 .d8-scene-picture {grid-area:1/1/3/2;inset:-16px -16px -64px;mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
+ #app #day-window #day08 .d8-scene-core {object-position:10% center}
+ #app #day-window #day08 .d8-story-glass {grid-area:3/1;align-self:end}
+ #app #day-window #day08 .d8-story-footer {grid-area:4/1;align-self:end}
+}
+@media(orientation:portrait) and (max-height:700px) {
+ #app #day-window #day08 .d8-story-header h1 {font-size:24px;line-height:28px}
+ #app #day-window #day08 .d8-story-text p {line-height:20px}
+ #app #day-window #day08 .d8-story-glass {padding:16px}
+ #app #day-window[data-activity=day-07] :is(.ingredient-copy,#d7-intro,.method li) {line-height:20px}
+ #app #day-window[data-activity=day-07] .method ol {gap:8px}
+}
+/* Низкий экран. Высота разбора остаётся зарезервированной, а сюжет слева открыт. */
+@media (orientation:landscape) and (min-width:560px) and (max-height:480px) {
+  #app #day-window #day-04[data-mode="question"] #d4-content {gap:8px}
+  #app #day-window #day-04 .window-header {gap:8px}
+  #app #day-window #day-04 #d4-title,
+  #app #day-window #day-04 #d4-number {font-size:24px;line-height:32px}
+  #app #day-window #day-04 #d4-panel {right:8px;width:53%;padding:8px 16px}
+  #app #day-window #day-04 #d4-bottom {height:112px}
+  #app #day-window #day-04 #d4-options {height:64px;gap:16px}
+  #app #day-window #day-04 #d4-feedback {gap:16px}
+  #app #day-window #day-04 #d4-next {min-height:48px;height:auto}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-width:680px) and (max-height:480px) {
+  #app #day-window #day-04[data-mode="question"] #d4-feedback {grid-template-columns:minmax(0,1fr) min-content}
+  #app #day-window #day-04[data-mode="question"] #d4-next {width:min-content;max-width:none;white-space:normal}
+}

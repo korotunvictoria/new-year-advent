@@ -1,0 +1,20 @@
+Kenney game sound effects — CC0 1.0 Universal.
+Author: Kenney (https://kenney.nl).
+
+Primary pack/licence pages checked 2026-12-05:
+https://kenney.nl/assets/interface-sounds
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/music-jingles
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Files downloaded from the public CC0 Sounds mirror after the creator's current download-link service returned forbidden:
+https://cc0-sounds.exi.software/
+
+Exact original names, URLs, hashes and transformations: SOURCES.json.
+Changes: OGG decoded to mono PCM16 WAV, edge silence trimmed, short fades;
+tick/jump/high cues shortened. Playback volumes and pitch are set in the game.
+CC0 permits copying, modification and distribution, including commercial use;
+credit is optional. Kenney is credited here for traceability.
+
+Scope: the nine library sound files in this folder.

@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="ru" data-profile="desktop">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Зимний адвент</title>
+    <link rel="stylesheet" href="css/project.css?v=web-26aa96ca7b90">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <link rel="stylesheet" href="css/adaptive.css?v=web-26aa96ca7b90">
+    <link rel="stylesheet" href="css/phone.css?v=web-26aa96ca7b90">
+    <script src="js/vendor/fflate.js" defer></script>
+    <script src="js/scorm-codec.js" defer></script>
+    <script src="js/scorm.js?v=web-26aa96ca7b90" defer></script>
+    <!-- Каталоги, общие службы, комната, реестр дней и оболочка -->
+    <script src="js/portrait-room.js?v=web-26aa96ca7b90" defer></script>
+    <script src="js/project.js?v=web-26aa96ca7b90" defer></script>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <!-- День4: банк → рисунки/тексты → сохранение → геометрия → модуль -->
+    
+    
+    
+    
+    
+    
+    <!-- День9: утверждённые пары → хранение → геометрия → игровой модуль -->
+    
+    
+    
+    
+    
+    
+    
+    <!-- День7: канонический рецепт → графика/альфа → PDF → модуль -->
+    
+    
+    
+    
+    
+    
+    
+  
+
+<!-- День10: согласованный редакторv80, локальные основы/фото и PNG. -->
+
+
+
+
+
+
+
+
+<!-- День8: принятые тексты/сцены → правила/хранилище → геометрия/UI → модуль. -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</head>
+  <body>
+    <!-- Общий фон окон; комната и полноэкранное приветствие — собственные сцены. -->
+    <div id="day-street" hidden aria-hidden="true"></div>
+    <div id="app">
+      <section id="intro-view" hidden>
+        <!-- Единая сцена приветствия: живые световые спирали и прежний текст. -->
+        <main
+          id="welcome"
+          class="welcome welcome-profile welcome-fullscreen"
+          tabindex="-1"
+          aria-labelledby="welcome-title"
+        >
+          <div class="welcome-tree-art" aria-hidden="true">
+            <div id="welcome-tree" data-tree-paused="true">
+              <div class="welcome-tree-scene">
+                <div class="welcome-tree-crown"></div>
+                <div class="welcome-tree-spirals"></div>
+              </div>
+            </div>
+          </div>
+          <div class="welcome-tree-copy">
+            <header class="modal-header">
+              <h1 id="welcome-title">У праздника есть время для вас</h1>
+            </header>
+            <div class="copy">
+              <p>
+                До конца года ещё наверняка есть дела. А здесь можно ненадолго
+                отвлечься: собрать бубенчики с оленем, найти мандарины и
+                проверить, сколько новогодних песен вы узнаете с первых нот.
+              </p>
+              <p>
+                В домике десять окошек с играми и подарками. Открывайте любое,
+                которое приглянулось. Кот уже устроился. Теперь ваша очередь.
+              </p>
+              <div class="welcome-actions">
+                <button id="enter" class="enter primary" type="button">
+                  Заглянуть в домик <span aria-hidden="true">→</span>
+                </button>
+                <button id="welcome-replay" class="welcome-replay" type="button"
+                  aria-label="Повторить анимацию со звуком" title="Повторить анимацию со звуком">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </section>
+      <!-- Слои согласованной комнаты 56 и независимые доступные зоны -->
+      <main id="room-view" tabindex="-1" aria-label="Зимняя комната" hidden>
+        <img
+          id="extension"
+          data-src="assets/images/room-proof.jpg"
+          alt=""
+          aria-hidden="true"
+        />
+        <svg id="room" viewBox="0 0 1672 941" aria-hidden="true"></svg>
+        <div id="room-controls"></div>
+      </main>
+      <div id="shade" hidden aria-hidden="true"></div>
+      <!-- Одно окно дня; содержимое подключается через реестр модулей -->
+      <section
+        id="day-window"
+        class="window ui-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="day-title"
+        tabindex="-1"
+        hidden
+      >
+        <header class="window-header">
+          <h1 id="day-title" class="ui-title">Подарок</h1>
+          <button
+            class="close-control"
+            data-close
+            aria-label="Закрыть окно"
+          ></button>
+        </header>
+        <div id="activity-root" class="activity-root"></div>
+      </section>
+      <!-- Находки: постоянные предметы и повторный вход -->
+      <section
+        id="findings"
+        class="window ui-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="findings-title"
+        tabindex="-1"
+        hidden
+      >
+        <header class="window-header">
+          <h1 id="findings-title" class="ui-title">Находки</h1>
+          <span id="findings-count" class="ui-number"></span
+          ><button
+            class="close-control"
+            data-close
+            aria-label="Закрыть находки"
+          ></button>
+        </header>
+        <div id="findings-content"></div>
+      </section>
+      <!-- Общие настройки четырёх эффектов -->
+      <section
+        id="settings"
+        class="window ui-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        tabindex="-1"
+        hidden
+      >
+        <header class="window-header">
+          <h1 id="settings-title" class="ui-title">Настройки</h1>
+          <button id="welcome-again" class="ui-button text">
+            Посмотреть приветствие</button
+          ><button
+            class="close-control"
+            data-close
+            aria-label="Закрыть настройки"
+          ></button>
+        </header>
+        <div id="settings-grid" class="settings-grid"></div>
+      </section>
+      <!-- Найденная бирка и состояние шкатулки -->
+      <section
+        id="small-modal"
+        class="small-modal ui-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="small-title"
+        aria-describedby="small-copy"
+        tabindex="-1"
+        hidden
+      >
+        <header class="window-header">
+          <h1 id="small-title" class="ui-heading"></h1>
+          <button
+            class="close-control"
+            data-close
+            aria-label="Закрыть окно"
+          ></button>
+        </header>
+        <div id="small-content">
+          <div id="tag-art" hidden>
+            <svg id="tag-image" role="img" xmlns="http://www.w3.org/2000/svg">
+              <image
+                data-src="assets/images/modal-tags.webp"
+                width="2172"
+                height="724"
+              />
+            </svg>
+          </div>
+          <div class="small-text">
+            <p id="small-copy" class="ui-body"></p>
+            <p id="small-counter" hidden></p>
+          </div>
+        </div>
+        <div class="small-actions" hidden>
+          <button id="open-chest" class="ui-button">Открыть</button>
+        </div>
+      </section>
+      <!-- Бонус сохраняет отдельный профиль точного приветствия -->
+      <section
+        id="bonus"
+        class="bonus ui-card welcome-profile"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bonus-title"
+        tabindex="-1"
+        hidden
+      >
+        <header>
+          <h1 id="bonus-title">Цветущий январь</h1>
+          <button
+            class="close-control"
+            data-close
+            aria-label="Закрыть окно"
+          ></button>
+        </header>
+        <div class="bonus-body">
+          <div class="bonus-art" id="flower-demo" aria-label="Демонстрация: восемь отметок помогают тюльпану вырасти."></div>
+          <div class="bonus-copy">
+            <p>
+              Пусть в январе найдётся место для маленьких вещей, от которых вам
+              хорошо.
+            </p>
+            <p>
+              Выберите привычки, которые хочется поддержать, и отмечайте их в
+              трекере. Цветок будет расти понемногу, вместе с вашими отметками.
+            </p>
+            <p>Пропуски ничего не обнуляют. Продолжить можно в любой день.</p>
+            <footer>
+              <a
+                id="download-tracker"
+                class="ui-button primary download-sample"
+                href="assets/downloads/Трекер привычек.xlsx"
+                download="Трекер привычек.xlsx"
+              >
+                Скачать трекер привычек
+              </a>
+            </footer>
+          </div>
+        </div>
+      </section>
+      <p id="storage-notice" role="status" hidden>
+        Не получается сохранить прогресс в этом браузере. В этой вкладке всё
+        продолжит работать.
+      </p>
+    </div>
+    <!-- Единственный внешний снег; в комнате свой снег только за стеклом -->
+    <div class="snow-brush snow-brush-top" aria-hidden="true" hidden></div>
+    <div class="snow-brush snow-brush-bottom" aria-hidden="true" hidden></div>
+    <canvas id="snow" aria-hidden="true" hidden></canvas>
+    <div id="orientation" tabindex="-1" hidden>
+      Поверните устройство горизонтально
+    </div>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+    <template id="day-01-template">
+      <section
+        id="d1-gift"
+        class="gift ui-card"
+        hidden
+        role="group"
+        aria-labelledby="d1-game-title"
+        tabindex="-1"
+      >
+        <div id="d1-cover-backdrop" class="cover-backdrop" aria-hidden="true">
+          <img
+            id="d1-cover-background"
+            alt=""
+          />
+        </div>
+        <header id="d1-gift-header" class="gift-header">
+          <div class="heading">
+            <h1 id="d1-game-title" class="ui-title">Олень, тормози!</h1>
+          </div>
+          <div id="d1-hud" class="hud" hidden>
+            <div class="readout score" aria-label="Собрано связок: 0">
+              <img data-src="assets/images/day-01/bells.webp" alt="" /><span
+                class="ui-number lining"
+                >0</span
+              >
+            </div>
+            <div class="readout time" aria-label="До финиша: 01:00">
+              <svg class="timer-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="18" r="11" />
+                <path d="M16 11v7l4 3M12 2h8M16 2v5" /></svg
+              ><span class="ui-number lining">01:00</span>
+            </div>
+          </div>
+          <div id="d1-pause-slot" class="pause-slot" hidden>
+            <button
+              id="d1-pause"
+              class="ui-button square-control"
+              aria-label="Пауза"
+              hidden
+            >
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14M16 5v14" />
+              </svg>
+            </button>
+          </div>
+          <button id="d1-close" class="close-control" aria-label="Закрыть игру">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <!-- Выбранная обложка: одна стеклянная панель всей информации. -->
+        <div id="d1-cover" class="cover">
+          <section
+            id="d1-cover-panel"
+            class="cover-panel"
+            aria-label="Олень, тормози!"
+          >
+            <div id="d1-panel-heading" class="panel-heading"></div>
+            <div class="cover-intro ui-body">
+              <p>
+                План простой — спуститься к домику, собрать бубенчики и красиво
+                затормозить.
+              </p>
+              <p>
+                За высокими связками придётся подпрыгнуть. По дороге нам
+                встретятся пни и ямы. А ещё кто-то выдал коту ледянку. Зря,
+                наверное. Одно неловкое движение — и драгоценные секунды уйдут
+                на купание в снегу. До праздника всего минута — разберёмся по
+                дороге!
+              </p>
+            </div>
+            <div class="cover-action">
+              <button id="d1-start" class="ui-button">Поехали!</button
+              ><button
+                class="ui-button square-control sound-control secondary"
+                aria-label="Выключить звук"
+                aria-pressed="true"
+              >
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 5 6 9H3v6h3l5 4Z" />
+                  <path
+                    class="sound-waves"
+                    d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"
+                  />
+                  <path class="sound-mute" d="m15 9 6 6m0-6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Поле и управление не перекрываются -->
+        <div id="d1-game" class="game" hidden>
+          <div
+            id="d1-field"
+            class="field"
+            tabindex="-1"
+            aria-label="Игровое поле. Олень, тормози!"
+          >
+            <div id="d1-scene" class="scene">
+              <div id="d1-world" class="world">
+                <canvas id="d1-ground-flow" aria-hidden="true"></canvas>
+                <canvas id="d1-runner-wake" aria-hidden="true"></canvas>
+                <div
+                  id="d1-track-objects"
+                  class="track-objects"
+                  aria-hidden="true"
+                ></div>
+                <div id="d1-player" class="player" aria-hidden="true">
+                  <div class="player-shadow"></div>
+                  <img
+                    id="d1-player-image"
+                    alt=""
+                  />
+                  <div
+                    id="d1-stumble-powder"
+                    class="stumble-powder"
+                    hidden
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <div id="d1-countdown-layer" class="countdown-layer" hidden>
+              <span
+                id="d1-countdown-digit"
+                class="countdown-mark ui-number lining"
+                role="status"
+                aria-live="polite"
+                >3</span
+              >
+            </div>
+            <span
+              id="d1-impact-status"
+              class="sr-only"
+              role="status"
+              aria-live="polite"
+            ></span>
+            <div id="d1-finish-layer" class="finish-layer" hidden>
+              <img
+                data-src="assets/images/day-01/finish-at-cabin.webp"
+                alt="Олень в бубенчиках у домика, кот справа под перевёрнутой ледянкой"
+              />
+            </div>
+          </div>
+          <div
+            id="d1-controls"
+            class="controls"
+            aria-label="Управление санками"
+          >
+            <button
+              id="d1-left"
+              class="ui-button drive-control"
+              aria-label="Влево"
+            >
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 12H5m7-7-7 7 7 7" />
+              </svg>
+            </button>
+            <button
+              id="d1-right"
+              class="ui-button drive-control"
+              aria-label="Вправо"
+            >
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+            <button
+              id="d1-jump"
+              class="ui-button jump-control"
+              aria-label="Прыжок"
+            >
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19h16M6 15V9a6 6 0 0 1 12 0v2m-4-3 4 3 3-4" /></svg
+              ><span>Прыжок</span><kbd class="desktop-key">Пробел</kbd>
+            </button>
+            <button
+              class="ui-button square-control sound-control secondary"
+              aria-label="Выключить звук"
+              aria-pressed="true"
+            >
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 5 6 9H3v6h3l5 4Z" />
+                <path
+                  class="sound-waves"
+                  d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"
+                />
+                <path class="sound-mute" d="m15 9 6 6m0-6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Пауза поверх сохранённого поля, без отдельной иллюстрации. -->
+        <div id="d1-pause-view" class="pause-view" hidden>
+          <section
+            id="d1-pause-panel"
+            class="pause-content glass-panel"
+            aria-label="Пауза"
+          >
+            <h2 class="ui-heading">Пауза</h2>
+            <div class="ui-actions">
+              <button id="d1-continue" class="ui-button">Продолжить</button
+              ><button id="d1-restart" class="ui-button secondary">
+                Начать заново
+              </button>
+            </div>
+          </section>
+        </div>
+        <!-- Финишный рисунок и результат: текст и действие остаются настоящим HTML. -->
+        <div id="d1-result-view" class="result-view" hidden>
+          <section id="d1-result-panel" class="result-panel glass-panel">
+            <div id="d1-result-heading" class="panel-heading"></div>
+            <div class="result-copy ui-body">
+              <div class="result-summary">
+                <h2 id="d1-result-title" class="ui-heading">Доехали!</h2>
+                <div class="result-stats">
+                  <div class="result-stat">
+                    <div class="result-value">
+                      <img
+                        class="result-bells"
+                        data-src="assets/images/day-01/bells.webp"
+                        alt=""
+                      /><strong id="d1-result-score" class="ui-number lining"
+                        >0</strong
+                      >
+                    </div>
+                    <p>Довезено связок:</p>
+                  </div>
+                  <div class="result-stat">
+                    <div class="result-value">
+                      <strong id="d1-result-best" class="ui-number lining"
+                        >0</strong
+                      >
+                    </div>
+                    <p>Лучший результат:</p>
+                  </div>
+                </div>
+              </div>
+              <p>Санки целы. Рога на месте. Праздник спасён!</p>
+            </div>
+            <button id="d1-again" class="ui-button">Ещё заезд</button>
+          </section>
+        </div>
+        <!-- Служебные состояния в том же окне, без второго вложенного диалога. -->
+        <div id="d1-loading-view" class="system-view" hidden>
+          <p class="ui-body" role="status">Готовим склон…</p>
+        </div>
+        <div id="d1-error-view" class="system-view" hidden>
+          <div class="system-panel">
+            <h2 class="ui-heading">Не получилось загрузить игру</h2>
+            <p class="ui-body">
+              Не все рисунки загрузились. Попробуйте ещё раз
+            </p>
+            <div class="system-actions">
+              <button id="d1-retry" class="ui-button">
+                Повторить загрузку
+              </button>
+            </div>
+          </div>
+        </div>
+        <p id="d1-storage-status" class="storage-status ui-caption" hidden>
+          Браузер не сохраняет прогресс. После обновления страницы находки и
+          рекорд могут пропасть.
+        </p>
+      </section>
+    </template>
+      <!-- День2: инертный шаблон. Игровые изображения загружаются только при входе. -->
+    <template id="day-02-template"><main id="day-02" tabindex="-1" aria-labelledby="d2-window-title"><header class="window-header"><h1 id="d2-window-title" class="ui-title" aria-label="Найди мандарины"><span class="full-title">Найди мандарины</span><span class="short-title">Мандарины</span></h1><button id="d2-close" class="close-control" aria-label="Закрыть"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div id="d2-activity-root"></div></main></template>
+  
+    <!-- День4: один модуль общей оболочки, не самостоятельный сайт. -->
+    <template id="day-04-template">
+      <section id="day-04">
+        <div id="d4-window">
+          <div id="d4-content">
+            <header class="window-header">
+              <h1 id="d4-title" class="ui-title">Правда или выдумка?</h1>
+              <div id="d4-hud" class="question-hud">
+                <div class="ui-number lining" id="d4-number">1 / 10</div>
+                <div id="d4-track" class="progress-track" aria-hidden="true"></div>
+              </div>
+              <button id="d4-close" class="close-control" aria-label="Закрыть">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+              </button>
+            </header>
+            <div id="d4-scene" class="question-scene">
+              <img id="d4-image" alt="">
+              <div id="d4-image-error" role="status" class="image-error" hidden>
+                <div>
+                  <p class="ui-heading">Не удалось загрузить иллюстрацию</p>
+                  <button id="d4-retry" class="ui-button">Повторить загрузку</button>
+                </div>
+              </div>
+              <section id="d4-panel" class="glass-panel" aria-label="Утверждение">
+                <h2 id="d4-statement" class="statement" tabindex="-1"></h2>
+              </section>
+            </div>
+            <div id="d4-bottom" class="bottom-zone">
+              <div id="d4-options" class="answer-options" role="group" aria-label="Выберите ответ">
+                <button class="ui-button game-answer" id="d4-true" data-answer="true"><span>Правда</span></button>
+                <button class="ui-button game-answer" id="d4-false" data-answer="false"><span>Выдумка</span></button>
+              </div>
+              <section id="d4-feedback" class="feedback" aria-live="polite" hidden>
+                <div class="feedback-copy">
+                  <h2 id="d4-verdict" class="verdict"></h2>
+                  <p id="d4-explanation" class="explanation"></p>
+                </div>
+                <div id="d4-action" class="feedback-action">
+                  <button id="d4-next" class="ui-button next-question"><span>Дальше</span></button>
+                </div>
+              </section>
+            </div>
+            <p id="d4-warning" class="ui-caption storage-message" role="status" hidden></p>
+          </div>
+        </div>
+      </section>
+    </template>
+    <!-- Неактивный шаблон дня9; изображения и звук загружаются только при входе. -->
+    <template id="day-09-template">
+  <main id="day09" class="preview-window" data-view="cover" role="group" aria-labelledby="window-title" tabindex="-1">
+    <!-- Продолжение свободной стены из правого края той же иллюстрации. -->
+    <svg class="scene-extension" viewBox="1280 0 392 941" preserveAspectRatio="none" aria-hidden="true"><image width="1672" height="941" /></svg>
+    <picture class="scene-picture"><source media="(max-width: 1200px), (max-height: 680px)" srcset="assets/images/day-09/cover-phone.jpg"><img class="scene-art" src="assets/images/day-09/cover.jpg" fetchpriority="high" alt="Деревянный проигрыватель у окна с зимним пейзажем"></picture>
+    <div class="preview-content">
+      <header class="window-header">
+        <div class="heading-stack"><h1 id="window-title" class="ui-title">На праздничной волне</h1></div>
+        <div id="question-hud" class="question-hud" hidden>
+          <div id="question-number" class="ui-number"><span id="current-question">1</span><span aria-hidden="true"> / </span><span id="total-questions">6</span></div>
+          <div id="progress-dots" class="progress-dots" aria-hidden="true"></div>
+        </div>
+        <button id="close-preview" class="close-control" aria-label="Закрыть окно"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p id="system-message" class="ui-caption" role="status" hidden></p>
+      <!-- Обложка: иллюстрация и текст на стекле по профилю дня 1. -->
+      <section id="cover" class="scene cover">
+        <div class="intro-copy ui-body">
+          <p>Эти песни мы слышали не раз — у ёлки, в кино и по радио. Узнаете их по небольшому фрагменту?</p>
+          <p>Если мелодия ускользает, подсказка поможет её поймать — но балл потеряете.</p>
+        </div>
+        <button id="start" class="ui-button"><span>Начать</span></button>
+      </section>
+      <!-- Вопрос сверху, пластинка и управление связаны с четырьмя светлыми вариантами. -->
+      <section id="question" class="scene question" hidden>
+        <div class="question-bar">
+          <h2 id="question-heading" class="ui-body" tabindex="-1">Что за трек?</h2>
+          <div class="compact-player-anchor"></div>
+        </div>
+        <div class="question-stage">
+          <div class="question-columns">
+          <div class="player-stage">
+            <div class="player-visual" data-status="false">
+              <img class="vinyl-art" src="assets/images/day-09/vinyl.webp" decoding="async" fetchpriority="low" alt="Виниловая пластинка с зимним узором">
+              <div class="record-play"><button id="play" class="ui-button icon-only" aria-label="Воспроизвести фрагмент"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="m9 5 10 7-10 7Z"/></svg></button></div>
+              <p id="audio-status" class="ui-caption" role="status" aria-live="polite"></p>
+            </div>
+            <div class="player-dock">
+              <div class="player-controls">
+                <button id="hint" class="ui-button secondary on-art"><span>Подсказка</span></button>
+                <button id="retry-audio" class="ui-button secondary on-art" hidden><span>Повторить</span></button>
+              </div>
+              <p id="answer-feedback" class="ui-heading" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <div id="answers" class="answer-options" role="group" aria-label="Выберите трек"></div>
+          </div>
+        </div>
+      </section>
+      <!-- Итог: тот же музыкальный вечер, фактический счёт и одно действие. -->
+      <section id="result" class="scene result" hidden>
+        <div class="result-numbers ui-body"><p id="recognized"></p><p id="score"></p></div>
+        <p id="result-message" class="ui-body"></p>
+        <button id="again" class="ui-button"><span>Сыграть ещё</span></button>
+      </section>
+      <p id="audio-status-compact" class="ui-caption" role="status" aria-live="polite"></p>
+    </div>
+    <div id="day09-notice" class="day09-notice" role="group" aria-labelledby="day09-notice-text" tabindex="-1" hidden><div class="day09-notice-panel"><p id="day09-notice-text" class="ui-body"></p><button id="day09-continue" class="ui-button"><span>Продолжить</span></button></div></div>
+  </main>
+    </template>
+    <!-- День7: самостоятельного запуска нет. -->
+    <template id="day-07-template"><div id="day-07">      <div class="window-content">
+        <header class="masthead">
+          <div class="masthead-copy"><h1 id="d7-recipe-title" class="ui-title"></h1><p id="d7-intro" class="ui-body"></p></div>
+          <button id="d7-close" class="close-control" aria-label="Закрыть рецепт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </header>
+        <div class="recipe-content">
+          <section class="ingredients" aria-labelledby="d7-ingredients-title">
+            <h2 id="d7-ingredients-title" class="ui-heading">Ингредиенты</h2>
+            <div class="ingredient-map"><svg class="flow-arrows" aria-hidden="true"></svg><ul id="d7-ingredients-list"></ul></div>
+          </section>
+          <div class="method-stage">
+            <div class="cookie-underlay" aria-hidden="true" hidden></div>
+            <section class="method" aria-labelledby="d7-method-title"><div class="method-content">
+              <h2 id="d7-method-title" class="ui-heading">Приготовление</h2><ol id="d7-steps-list" role="list"></ol>
+            </div></section>
+          </div>
+        </div>
+        <footer class="window-footer">
+          <nav class="gallery-navigation" aria-label="Разделы рецепта" hidden>
+            <button id="d7-previous" class="ui-icon-action" aria-label="Предыдущий раздел"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+            <div class="gallery-state"><div class="gallery-description" aria-live="polite"><span id="d7-slide-caption"></span><span id="d7-slide-position" class="ui-caption"></span></div></div>
+            <button id="d7-next" class="ui-icon-action" aria-label="Следующий раздел"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </nav>
+
+          <p id="d7-error" class="download-error" role="status" aria-live="polite" hidden></p>
+          <button id="d7-download" type="button" class="ui-button">
+            <span class="button-content">
+              <svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+              <span class="ui-button-label">Скачать рецепт PDF</span>
+            </span>
+          </button>
+        </footer>
+      </div>
+</div></template>
+  <template id="day-06-template"><main role="group" aria-labelledby="window-title" id="day06" tabindex="-1" data-view="cover">
+<div class="day06-content">
+    <div class="cover-picture" aria-hidden="true">
+      <svg class="wall-extension" viewBox="0 0 1672 941" preserveAspectRatio="none"><image id="wall-image" href="assets/images/day-06/cover.jpg" width="1672" height="941"/></svg>
+      <picture><source media="(max-height:550px),(max-width:700px)" srcset="assets/images/day-06/cover-phone.jpg"><img class="cover-art" src="assets/images/day-06/cover.jpg" alt=""></picture>
+    </div>
+    <header class="window-header">
+      <div class="heading-stack">
+        <h1 class="ui-title" id="window-title">Праздник в кадре</h1>
+        <div class="question-stack" hidden>
+        <h2 class="ui-body question-prompt" id="question-heading">Откуда этот кадр?</h2>
+        <p class="sr-only" id="score">Баллы: 0</p>
+        </div>
+      </div>
+      <div class="question-hud" hidden aria-label="Вопрос 1 из 6">
+        <div class="ui-number"><span>1</span><span aria-hidden="true"> / </span><span>6</span></div>
+        <div class="progress" aria-hidden="true"><i class="current"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <button class="close-control" id="close" aria-label="Закрыть окно"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <section id="cover" class="cover-content">
+      <div class="intro-glass">
+        <div class="intro-inner">
+        <div id="intro-copy" class="intro-copy ui-body">
+          <p>Эти фильмы и сериалы мы смотрели не раз — в праздники, на каникулах и просто под настроение. Узнаете их по одному кадру?</p>
+          <p>Если название не вспоминается, подсказка покажет кадр попроще — но балл потеряете.</p>
+        </div>
+<div id="result-copy" class="intro-copy result-copy ui-body" hidden><h2 class="ui-heading">Вот и титры</h2><div class="result-stats"><p id="recognized"></p><p id="result-score"></p></div><p id="result-message"></p></div>
+<button class="ui-button primary" id="again" hidden><span>Сыграть ещё</span></button>
+        <button class="ui-button primary" id="start"><span>Начать</span></button>
+        </div>
+      </div>
+    </section>
+    <section id="question" class="question-stage" hidden>
+      <div class="paper-picture" aria-hidden="true"></div>
+      <div class="question-layout">
+      <div class="film-column">
+        <div class="film-frame">
+          <img id="film-image" alt="Кадр для вопроса 1">
+          <p class="load-status" id="image-status" role="status" hidden></p>
+          <div class="image-error-panel" id="image-error-panel" hidden>
+            <p class="ui-body hint-error" id="hint-error" role="status" hidden></p>
+            <button class="ui-button secondary" id="retry-image" hidden><span>Повторить</span></button>
+          </div>
+        </div>
+        <div class="film-footer">
+          <div id="feedback" class="feedback" hidden>
+            <span class="sr-only" id="verdict"></span>
+            <p class="ui-heading reward" id="reward"></p>
+          </div>
+          <button class="ui-button secondary" id="hint"><span>Подсказка</span></button>
+        </div>
+      </div>
+      <div class="answer-column">
+        <div class="answer-stack" id="answers" aria-label="Варианты ответа"></div>
+      </div>
+      </div>
+      <div class="sr-only" id="answer-announcement" role="status" aria-live="polite"></div>
+    </section>
+  </div><section id="day06-notice" class="day06-notice" tabindex="-1" aria-labelledby="notice-text" hidden><button id="notice-close" class="close-control" aria-label="Закрыть окно"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="notice-panel"><p id="notice-text" class="ui-body"></p><button id="notice-action" class="ui-button primary"><span>Продолжить</span></button></div></section></main></template>
+<template id="day-08-template">
+      <main
+        id="day08"
+        class="ui-kit-profile"
+        data-view="cover"
+        tabindex="-1"
+        aria-labelledby="d8-title"
+      >
+        <div class="d8-close-plate ui-glass">
+          <button class="close-control" id="d8-close" aria-label="Закрыть">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <section class="d8-cover d8-story">
+          <div class="d8-scene-picture" aria-hidden="true">
+            <img
+              class="d8-scene-expanded"
+              data-scene="assets/images/day-08/scenes/cover-extension.webp"
+              alt=""
+            />
+            <img
+              class="d8-scene-core"
+              data-scene="assets/images/day-08/scenes/cover-scene.webp"
+              alt=""
+            /><svg
+              class="d8-scene-edge d8-scene-right"
+              viewBox="1416 0 256 941"
+              preserveAspectRatio="none"
+            >
+              <image
+                data-scene="assets/images/day-08/scenes/cover-scene.webp"
+                width="1672"
+                height="941"
+              /></svg
+            ><svg
+              class="d8-scene-edge d8-scene-top"
+              viewBox="0 0 1448 135.52"
+              preserveAspectRatio="none"
+            >
+              <image
+                data-scene="assets/images/day-08/scenes/cover-extension.webp"
+                width="1448"
+                height="1086"
+              /></svg
+            ><svg
+              class="d8-scene-edge d8-scene-bottom"
+              viewBox="0 950.48 1448 135.52"
+              preserveAspectRatio="none"
+            >
+              <image
+                data-scene="assets/images/day-08/scenes/cover-extension.webp"
+                width="1448"
+                height="1086"
+              />
+            </svg>
+          </div>
+          <div class="d8-story-glass">
+            <div class="d8-story-inner">
+              <h1 id="d8-title" class="ui-title"></h1>
+              <div class="d8-story-text d8-intro ui-body"></div>
+              <footer class="d8-story-footer">
+                <button class="ui-button" id="d8-start">
+                  <span class="ui-button-label"></span>
+                </button>
+              </footer>
+            </div>
+          </div>
+        </section>
+        <section class="d8-question" hidden>
+          <header class="d8-question-header">
+            <h1 class="ui-title d8-question-title"></h1>
+            <div class="d8-header-slot"></div>
+          </header>
+          <div class="d8-question-body">
+            <div class="d8-prompt">
+              <p class="ui-number d8-progress"></p>
+              <h2
+                class="ui-body d8-question-copy"
+                id="d8-question-copy"
+                tabindex="-1"
+              ></h2>
+              <p class="ui-caption d8-choice-hint"></p>
+            </div>
+            <div
+              class="d8-answers"
+              role="radiogroup"
+              aria-labelledby="d8-question-copy"
+            ></div>
+            <nav class="d8-nav" aria-label="Вопросы теста">
+              <button class="ui-button secondary" id="d8-back">
+                <span class="ui-button-label"></span></button
+              ><button class="ui-button" id="d8-next">
+                <span class="ui-button-label"></span>
+              </button>
+            </nav>
+          </div>
+        </section>
+        <section class="d8-result d8-story" hidden>
+          <div class="d8-scene-picture" aria-hidden="true">
+            <img
+              class="d8-scene-expanded"
+              data-scene="assets/images/day-08/scenes/result-extension.webp"
+              alt=""
+            />
+            <img
+              class="d8-scene-core"
+              data-scene="assets/images/day-08/scenes/result-scene.webp"
+              alt=""
+            /><svg
+              class="d8-scene-edge d8-scene-right"
+              viewBox="1416 0 256 941"
+              preserveAspectRatio="none"
+            >
+              <image
+                data-scene="assets/images/day-08/scenes/result-scene.webp"
+                width="1672"
+                height="941"
+              /></svg
+            ><svg
+              class="d8-scene-edge d8-scene-top"
+              viewBox="0 0 1448 135.52"
+              preserveAspectRatio="none"
+            >
+              <image
+                data-scene="assets/images/day-08/scenes/result-extension.webp"
+                width="1448"
+                height="1086"
+              /></svg
+            ><svg
+              class="d8-scene-edge d8-scene-bottom"
+              viewBox="0 950.48 1448 135.52"
+              preserveAspectRatio="none"
+            >
+              <image
+                data-scene="assets/images/day-08/scenes/result-extension.webp"
+                width="1448"
+                height="1086"
+              />
+            </svg>
+          </div>
+          <div class="d8-story-glass">
+            <div class="d8-story-inner">
+              <h1
+                id="d8-result-title"
+                class="ui-heading d8-result-title"
+                tabindex="-1"
+              ></h1>
+              <div class="d8-story-text d8-result-paragraphs ui-body"></div>
+              <footer class="d8-story-footer">
+                <button class="ui-button" id="d8-again">
+                  <span class="ui-button-label"></span>
+                </button>
+              </footer>
+            </div>
+          </div>
+        </section>
+      </main>
+    </template>
+</body>
+</html>
+
+
+
