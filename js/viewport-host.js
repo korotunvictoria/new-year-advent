@@ -7,7 +7,7 @@
   let pending = 0;
   const track=loading.querySelector(".load-track"), meter=loading.querySelector(".load-meter");
   const value=loading.querySelector(".load-value"), snow=loading.querySelector(".globe-flakes");
-  let roomRetry=false, fraction=null, ready=false, timeout;
+  let ready=false, timeout;
   for(let i=0;i<42;i++){
     const flake=document.createElement("i");
     flake.style.cssText="left:"+(i*37%99)+"%;--rest:"+(i*47%93)+"%;width:"+(1.4+i%4*.52)+"px;animation-duration:"+(3+i%7*.67)+"s;animation-delay:-"+(i*.73)+"s";
@@ -48,7 +48,7 @@
     timeout=setTimeout(()=>show("Не удалось открыть адвент",true),90000);
   }
   function launch(){
-    fraction=null;ready=false;roomRetry=false;
+    ready=false;
     progress(null);show("Загружаем адвент…");
     watch();
     frame.src=url.href;
@@ -74,18 +74,9 @@
     if (event.source !== frame.contentWindow || message?.channel !== channel) return;
     if (message.type === "bridge-ready") { tellFrame(); return; }
     if (message.type === "ready") {ready=true;hide();return;}
-    if (message.type === "room-progress"){
-      fraction=message.fraction;
-      if(!loading.hidden&&retry.hidden){
-        if(!ready)watch();
-        loadingText.textContent="Загружаем комнату…";
-        progress(fraction);
-      }
-      return;
+    if(message.type==="package-progress"&&!ready){
+      watch();progress(message.fraction);return;
     }
-    if(message.type==="enter-room"){roomRetry=true;progress(fraction);show("Загружаем комнату…");return;}
-    if(message.type==="room-failed"){roomRetry=true;show("Не удалось загрузить комнату",true);return;}
-    if(message.type==="room-ready"){hide();return;}
     if (message.type === "startup-error" && !loading.hidden) {
       show("Не удалось открыть адвент",true);
       return;
@@ -97,9 +88,8 @@
   const url = new URL("desktop.html", location.href);
   url.search = location.search;
   retry.addEventListener("click", () => {
-    if(!ready||!roomRetry){launch();return;}
-    progress(null);show("Загружаем комнату…");
-    frame.contentWindow.postMessage({channel,type:"room-retry"},"*");
+    launch();
+
   });
   layout();
   // Только демонстрация оформления для отдельной страницы просмотра.

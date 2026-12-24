@@ -28,205 +28,34 @@ function AdventSwipe(surface,turn) {
   if (window.parent === window) return;
   const channel = "advent-viewport-v125";
   const state = window.AdventHostViewport = { blocked: false, scaled: false };
-  let ready=false, failed=false;
-  const send = (type, detail = {}) => parent.postMessage({ channel, type, ...detail }, "*");
-  document.addEventListener("DOMContentLoaded", async () => {
-    try { await window.AdventInitialReady; }
-    catch { send("startup-error"); return; }
-    if (failed || !window.AdventApp) { send("startup-error"); return; }
-    ready = true; send("ready");
-  });
-  addEventListener("error", event => {
-    if (!ready && typeof event.message === "string") { failed = true; send("startup-error"); }
-  });
+  const send = type => parent.postMessage({channel,type},"*");
   send("bridge-ready");
 })();
 
 ;
-/* js/data/mobile-images.js */
-"use strict";
-// Лёгкие копии при неизменной геометрии.
-window.AdventMobileImages = {"assets/gifts-atlas.webp":"assets/mobile/gifts-atlas.webp","assets/images/clean-background.webp":"assets/mobile/images/clean-background.webp","assets/images/day-01/bells.webp":"assets/mobile/images/day-01/bells.webp","assets/images/day-01/cabin.webp":"assets/mobile/images/day-01/cabin.webp","assets/images/day-01/cat.webp":"assets/mobile/images/day-01/cat.webp","assets/images/day-01/cover-scene-phone.webp":"assets/mobile/images/day-01/cover-scene-phone.webp","assets/images/day-01/cover-scene.webp":"assets/mobile/images/day-01/cover-scene.webp","assets/images/day-01/day-background.webp":"assets/mobile/images/day-01/day-background.webp","assets/images/day-01/deer-left.webp":"assets/mobile/images/day-01/deer-left.webp","assets/images/day-01/deer-right.webp":"assets/mobile/images/day-01/deer-right.webp","assets/images/day-01/deer.webp":"assets/mobile/images/day-01/deer.webp","assets/images/day-01/distance.webp":"assets/mobile/images/day-01/distance.webp","assets/images/day-01/finish-at-cabin-compact.webp":"assets/mobile/images/day-01/finish-at-cabin-compact.webp","assets/images/day-01/finish-at-cabin-warning.webp":"assets/mobile/images/day-01/finish-at-cabin-warning.webp","assets/images/day-01/finish-at-cabin.webp":"assets/mobile/images/day-01/finish-at-cabin.webp","assets/images/day-01/finish-gate.webp":"assets/mobile/images/day-01/finish-gate.webp","assets/images/day-01/fir-clean.webp":"assets/mobile/images/day-01/fir-clean.webp","assets/images/day-01/fir.webp":"assets/mobile/images/day-01/fir.webp","assets/images/day-01/pit.webp":"assets/mobile/images/day-01/pit.webp","assets/images/day-01/ramp-forward.webp":"assets/mobile/images/day-01/ramp-forward.webp","assets/images/day-01/ramp.webp":"assets/mobile/images/day-01/ramp.webp","assets/images/day-01/stump.webp":"assets/mobile/images/day-01/stump.webp","assets/images/day-01/track-clean.webp":"assets/mobile/images/day-01/track-clean.webp","assets/layers/base.webp":"assets/mobile/layers/base.webp","assets/layers/book.webp":"assets/mobile/layers/book.webp","assets/layers/cat-eyes.webp":"assets/mobile/layers/cat-eyes.webp","assets/layers/cat.webp":"assets/mobile/layers/cat.webp","assets/layers/chest-body.webp":"assets/mobile/layers/chest-body.webp","assets/layers/chest-lid.webp":"assets/mobile/layers/chest-lid.webp","assets/layers/chest-open-lid.webp":"assets/mobile/layers/chest-open-lid.webp","assets/layers/chest-tray.webp":"assets/mobile/layers/chest-tray.webp","assets/layers/door-back-green.webp":"assets/mobile/layers/door-back-green.webp","assets/layers/door-back-red.webp":"assets/mobile/layers/door-back-red.webp","assets/layers/door-front-green.webp":"assets/mobile/layers/door-front-green.webp","assets/layers/door-front-red.webp":"assets/mobile/layers/door-front-red.webp","assets/layers/flame.webp":"assets/mobile/layers/flame.webp","assets/layers/giftbox-dark.webp":"assets/mobile/layers/giftbox-dark.webp","assets/layers/giftbox-light.webp":"assets/mobile/layers/giftbox-light.webp","assets/layers/house.webp":"assets/mobile/layers/house.webp","assets/layers/lights-1.webp":"assets/mobile/layers/lights-1.webp","assets/layers/lights-2.webp":"assets/mobile/layers/lights-2.webp","assets/layers/lights-3.webp":"assets/mobile/layers/lights-3.webp","assets/layers/niche.webp":"assets/mobile/layers/niche.webp","assets/layers/record.webp":"assets/mobile/layers/record.webp","assets/layers/settings.webp":"assets/mobile/layers/settings.webp","assets/layers/stand.webp":"assets/mobile/layers/stand.webp","assets/layers/tag-bell.webp":"assets/mobile/layers/tag-bell.webp","assets/layers/tag-glasses.webp":"assets/mobile/layers/tag-glasses.webp","assets/layers/tag-heart.webp":"assets/mobile/layers/tag-heart.webp","assets/layers/tag-reindeer.webp":"assets/mobile/layers/tag-reindeer.webp","assets/layers/tag-tree.webp":"assets/mobile/layers/tag-tree.webp","assets/layers/tonearm.webp":"assets/mobile/layers/tonearm.webp","assets/layers/tree.webp":"assets/mobile/layers/tree.webp","assets/layers/window-frame.webp":"assets/mobile/layers/window-frame.webp","assets/layers/window-frost.webp":"assets/mobile/layers/window-frost.webp","assets/layers/window-landscape.webp":"assets/mobile/layers/window-landscape.webp","assets/images/modal-tags.webp":"assets/mobile/images/modal-tags.webp","assets/images/tracker-growth-atlas.webp":"assets/mobile/images/tracker-growth-atlas.webp","assets/images/room-proof.jpg":"assets/mobile/images/room-proof.webp"};
-
-
-
-
-window.AdventMobilePacks = {"day1":{"parts":["assets/packs/race-183c453ef6-0.bin","assets/packs/race-183c453ef6-1.bin","assets/packs/race-183c453ef6-2.bin","assets/packs/race-183c453ef6-3.bin","assets/packs/race-183c453ef6-4.bin"]}};
-// v144
-window.PhoneResources = {
-  "assets/images/modal-tags.webp": "assets/displays/small/v144/images/modal-tags.webp",
-  "assets/images/day-background.webp": "assets/displays/small/v144/images/day-background.webp",
-  "assets/images/day-06/cover-phone.jpg": "assets/displays/small/v144/images/day-06/cover-phone.webp",
-  "assets/images/day-06/paper.jpg": "assets/displays/small/v144/images/day-06/paper.webp",
-  "assets/images/day-09/cover-phone.jpg": "assets/displays/small/v144/images/day-09/cover-phone.webp",
-  "assets/images/day-09/vinyl.webp": "assets/displays/small/v144/images/day-09/vinyl.webp",
-  "assets/images/day-09/music-paper.jpg": "assets/displays/small/v144/images/day-09/music-paper.webp",
-  "assets/images/day-09/music-paper-phone.jpg": "assets/displays/small/v144/images/day-09/music-paper-phone.webp",
-  "assets/images/day-07/decorations/heart.webp": "assets/displays/small/v144/images/day-07/decorations/heart.webp",
-  "assets/images/day-07/decorations/star.webp": "assets/displays/small/v144/images/day-07/decorations/star.webp",
-  "assets/images/day-07/decorations/tree.webp": "assets/displays/small/v144/images/day-07/decorations/tree.webp",
-  "assets/images/day-07/ingredients/baking-powder.webp": "assets/displays/small/v144/images/day-07/ingredients/baking-powder.webp",
-  "assets/images/day-07/ingredients/butter.webp": "assets/displays/small/v144/images/day-07/ingredients/butter.webp",
-  "assets/images/day-07/ingredients/cinnamon-teaspoon.webp": "assets/displays/small/v144/images/day-07/ingredients/cinnamon-teaspoon.webp",
-  "assets/images/day-07/ingredients/eggs.webp": "assets/displays/small/v144/images/day-07/ingredients/eggs.webp",
-  "assets/images/day-07/ingredients/flour.webp": "assets/displays/small/v144/images/day-07/ingredients/flour.webp",
-  "assets/images/day-07/ingredients/ginger.webp": "assets/displays/small/v144/images/day-07/ingredients/ginger.webp",
-  "assets/images/day-07/ingredients/sugar.webp": "assets/displays/small/v144/images/day-07/ingredients/sugar.webp",
-  "assets/downloads/day-03/01-dekabrskiy-vecher.jpg": "assets/displays/small/v144/downloads/day-03/01-dekabrskiy-vecher.webp",
-  "assets/downloads/day-03/02-zimnyaya-skazka.jpg": "assets/displays/small/v144/downloads/day-03/02-zimnyaya-skazka.webp",
-  "assets/downloads/day-03/03-bez-lishnego.jpg": "assets/displays/small/v144/downloads/day-03/03-bez-lishnego.webp",
-  "assets/downloads/day-03/04-mandarinovyy-rezerv.jpg": "assets/displays/small/v144/downloads/day-03/04-mandarinovyy-rezerv.webp",
-  "assets/downloads/day-03/05-bumazhnaya-zima.jpg": "assets/displays/small/v144/downloads/day-03/05-bumazhnaya-zima.webp",
-  "assets/downloads/day-03/06-zima-na-otkrytke.jpg": "assets/displays/small/v144/downloads/day-03/06-zima-na-otkrytke.webp",
-  "assets/downloads/day-03/07-plastilinovyy-prazdnik.jpg": "assets/displays/small/v144/downloads/day-03/07-plastilinovyy-prazdnik.webp"
-};
-
-;
 /* js/resource-loader.js */
 "use strict";
-// Общая очередь картинок: один запрос на файл, приоритет входа и ограниченное ожидание.
-window.AdventLoad = (() => {
-  const pending = new Map(), queue = [], blobs = new Map(), packs = new Map();
-  let active = 0;
-  const progress = {};
-  // Повтор только временных сетевых сбоев. Отменённые действия не возобновляем.
-  async function receive(file,signal,touch){
-    for(let attempt=0;;attempt++){
-      try{
-        const response=await fetch(file,{signal,cache:attempt?"reload":"force-cache"});
-        const bytes=await read(response,touch);
-        return {bytes,type:response.headers.get("content-type")};
-      }catch(error){
-        if(signal.aborted || attempt || /Resource: 4(?!08|29)/.test(error.message))throw error;
-        await new Promise(r=>setTimeout(r,220));
-      }
-    }
-  }
-  async function read(response, touch) {
-    if (!response.ok) throw new Error("Resource: " + response.status);
-    touch();
-    if (!response.body) return response.arrayBuffer();
-    const reader = response.body.getReader(), chunks = []; let size = 0;
-    for (;;) {
-      const part = await reader.read(); if (part.done) break;
-      if (part.value.length) { touch(part.value.length); chunks.push(part.value); size += part.value.length; }
-    }
-    const bytes = new Uint8Array(size); let offset = 0;
-    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
-    return bytes.buffer;
-  }
-  const mobile = matchMedia("(pointer: coarse)").matches || Math.max(innerWidth,innerHeight)<=1200;
-  const imageURL = file => {
-    const url = mobile ? window.AdventMobileImages?.[file] || file : file;
-    return window.AdventPackedImages?.[url] || url;
-  };
-  function pack(name, priority = 1) {
-    if(name==="day1" && location.protocol==="file:")return Promise.resolve();
-    if ((!mobile && name!=="shared") || !window.AdventMobilePacks?.[name]) return Promise.resolve();
-    if (packs.has(name)) return packs.get(name);
-    const entry = window.AdventMobilePacks[name];
-    if (location.protocol !== "file:") {
-      const controller = new AbortController(); let timer;
-      progress[name] = 0;
-      const touch = (bytes = 0) => {
-        progress[name] += bytes;
-        if (bytes && name === "shared") window.dispatchEvent(new CustomEvent("advent:room-bytes",{detail:progress[name]}));
-        clearTimeout(timer); timer = setTimeout(() => controller.abort(), 60000);
-      };
-      touch();
-      const promise = (async () => {
-        const files = entry.parts || [entry.binary], buffers = new Array(files.length); let next = 0;
-        await Promise.all(Array.from({ length: Math.min(6, files.length) }, async () => {
-          while (next < files.length) {
-            const index = next++;
-            buffers[index]=(await receive(files[index],controller.signal,touch)).bytes;
-          }
-        }));
-        const merged = new Uint8Array(buffers.reduce((total, buffer) => total + buffer.byteLength, 0)); let offset = 0;
-        for (const buffer of buffers) { merged.set(new Uint8Array(buffer), offset); offset += buffer.byteLength; }
-        const bytes = merged.buffer, length = new DataView(bytes).getUint32(0, true);
-        if (length > bytes.byteLength - 4) throw new Error("Image package index");
-        const index = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 4, length)));
-        window.AdventPackedImages ||= {}; window.AdventPackedAudio ||= {};
-        for (const item of index) {
-          const start = 4 + length + item.offset, end = start + item.length;
-          if (start < 4 + length || end > bytes.byteLength) throw new Error("Image package entry");
-          const url = URL.createObjectURL(new Blob([bytes.slice(start, end)], { type: item.type }));
-          if (item.key.startsWith("audio:")) window.AdventPackedAudio[item.key.slice(6)] = url;
-          else window.AdventPackedImages[item.key] = url;
-        }
-      })().catch(error => { controller.abort(); packs.delete(name); throw error; }).finally(() => clearTimeout(timer));
-      packs.set(name, promise); return promise;
-    }
-    const promise = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      const timer = setTimeout(() => fail(), 90000);
-      function fail() { clearTimeout(timer); script.remove(); packs.delete(name); reject(new Error("Image package: " + name)); }
-      script.src = entry.script; script.fetchPriority = priority > 0 ? "high" : "low";
-      script.onload = () => { clearTimeout(timer); script.remove(); resolve(); };
-      script.onerror = fail; document.head.append(script);
-    });
-    packs.set(name, promise); return promise;
-  }
-  function pump() {
-    queue.sort((a, b) => b.priority - a.priority);
-    while (active < (mobile ? 3 : 6) && queue.length) {
-      const job = queue.shift();
-      active++;
-      const image = new Image();
-      let settled = false, timer, objectURL = null;
-      const controller = new AbortController();
-      const touch = () => { clearTimeout(timer); timer = setTimeout(() => finish(new Error("Image timeout: " + job.file)), 60000); };
-      touch();
-      function finish(error) {
-        if (settled) return;
-        settled = true; clearTimeout(timer); image.onload = image.onerror = null;
-        active--; if (error) { controller.abort(); image.src = ""; if (objectURL) URL.revokeObjectURL(objectURL); pending.delete(job.file); job.reject(error); }
-        else { if (objectURL) (window.AdventPackedImages ||= {})[job.file] = objectURL; job.resolve(image); }
-        pump();
-      }
-      image.onload = () => image.decode().then(() => finish(), finish);
-      image.onerror = () => finish(new Error("Image: " + job.file));
-      image.decoding = "async";
-      if (location.protocol !== "file:" && !/^(blob:|data:)/.test(job.file)) {
-        receive(job.file,controller.signal,touch).then(({bytes,type})=>{
-          if(settled)return;
-          objectURL=URL.createObjectURL(new Blob([bytes],{type:type||"image/webp"}));
-          image.src = objectURL;
-        }).catch(finish);
-      } else image.src = job.file;
-    }
-  }
-  function image(file, priority = 1, exact = false) {
-    if(!exact)file = mobile ? window.AdventMobileImages?.[file] || file : file;
-    if(!pending.has(file))file = window.AdventPackedImages?.[file] || file;
-    if (pending.has(file)) {
-      const queued = queue.find(job => job.file === file);
-      if (queued) queued.priority = Math.max(queued.priority, priority);
-      return pending.get(file);
-    }
-    const promise = new Promise((resolve, reject) => queue.push({ file, priority, resolve, reject }));
-    pending.set(file, promise); pump(); return promise;
-  }
-  function images(files, priority = 1) { return Promise.all(files.map(file => image(file, priority))); }
-  function activate(root) {
-    for (const node of root.querySelectorAll("[data-src]")) {
-      const url = imageURL(node.dataset.src);
-      node.setAttribute(node.tagName.toLowerCase() === "image" ? "href" : "src", url);
-      node.removeAttribute("data-src");
-    }
-  }
-  // Музыка получает полностью загруженный Blob; это исключает повторную потоковую загрузку при каждом play.
-  async function audioURL(file, signal, touch = () => {}) {
-    if (location.protocol === "file:") return file;
-    if (blobs.has(file)) return blobs.get(file);
-    const {bytes,type}=await receive(file,signal,touch);
-    const url=URL.createObjectURL(new Blob([bytes],{type:type||"audio/mpeg"}));
-    blobs.set(file, url); return url;
-  }
-  return { imageURL, image, images, activate, pack, audioURL, stats: () => ({ active, queued: queue.length, images: pending.size, audio: blobs.size, bytes: { ...progress } }) };
+// Пока открыт курс, адреса Blob не меняются. Тяжёлые изображения остаются
+// сжатыми до первого использования, в памяти удерживаем только нужные сцены.
+window.AdventLoad=(()=>{
+ const imageURL=AdventFiles.get,ready=new Map();
+ function image(key){
+   const src=imageURL(key);
+   if(!ready.has(src)){
+     const img=new Image();img.src=src;
+     ready.set(src,img.decode().then(()=>img).catch(e=>{ready.delete(src);throw e}));
+   }
+   return ready.get(src)
+ }
+ function activate(root){
+   for(const node of root.querySelectorAll("[data-src]")){
+     node.setAttribute(node.localName==="image"?"href":"src",imageURL(node.dataset.src));
+     node.removeAttribute("data-src");
+   }
+ }
+ return {imageURL,image,activate,images:keys=>Promise.all(keys.map(image)),audioURL:async key=>imageURL(key),
+   stats:()=>({active:0,queued:0,images:ready.size})};
 })();
-
 
 ;
 /* js/data/assets.js */
@@ -638,96 +467,180 @@ window.ChestReviewData = {
 // Каталог десяти дней; день 8 подключён к общей сборке.
 window.AdventDays = [
   {
-    "number": 1,
-    "id": "reindeer-run",
-    "title": "Олень, тормози!",
-    "action": "Играть",
-    "module": "day-01",
-    "previewModule": "gift-preview",
-    "gift": 1
+    number: 1,
+    id: "reindeer-run",
+    title: "Олень, тормози!",
+    action: "Играть",
+    module: "day-01",
+    moduleFile: "js/activities/day-01.js",
+    dataFiles: [
+      "js/data/day-01-config.js",
+      "js/data/day-01-tracks.js",
+      "js/data/day-01-copy.js",
+      "js/data/day-01-art.js",
+      "js/data/day-01-sounds.js",
+    ],
+    cssFile: "css/day-01.css",
+    status: "approved-v46",
+    previewModule: "gift-preview",
+    gift: 1,
   },
   {
-    "number": 2,
-    "id": "mandarins",
-    "title": "Найди мандарины",
-    "action": "Играть",
-    "module": "day-02",
-    "previewModule": "gift-preview",
-    "gift": 2
+    number: 2,
+    id: "mandarins",
+    title: "Найди мандарины",
+    action: "Играть",
+    module: "day-02",
+    moduleFile: "js/activities/day-02.js",
+    dataFiles: [
+      "js/data/day-02-art.js",
+      "js/data/day-02-places.js",
+      "js/data/day-02-glass.js",
+    ],
+    cssFile: "css/day-02.css",
+    status: "approved-v52",
+    previewModule: "gift-preview",
+    gift: 2,
   },
   {
-    "number": 3,
-    "id": "backgrounds",
-    "title": "Новогодние фоны",
-    "action": "Галерея",
-    "module": "day-03",
-    "previewModule": "gift-preview",
-    "gift": 3
+    number: 3,
+    id: "backgrounds",
+    title: "Новогодние фоны",
+    action: "Галерея",
+    module: "day-03",
+    moduleFile: "js/activities/day-03.js",
+    dataFiles: ["js/data/day-03-gallery.js"],
+    cssFile: "css/day-03.css",
+    status: "approved-v58",
+    previewModule: "gift-preview",
+    gift: 3,
   },
   {
-    "number": 4,
-    "id": "facts",
-    "title": "Правда или выдумка",
-    "action": "Играть",
-    "module": "day-04",
-    "previewModule": "gift-preview",
-    "gift": 4
+    number: 4,
+    id: "facts",
+    title: "Правда или выдумка",
+    action: "Играть",
+    module: "day-04",
+    moduleFile: "js/activities/day-04.js",
+    dataFiles: [
+      "js/data/day-04-questions.js",
+      "js/data/day-04-art.js",
+      "js/data/day-04-copy.js",
+    ],
+    cssFile: "css/day-04.css",
+    status: "implementation-v64",
+    previewModule: "gift-preview",
+    gift: 4,
   },
   {
-    "number": 5,
-    "id": "snowflakes",
-    "title": "Снежинки",
-    "action": "Открыть",
-    "module": "day-05",
-    "previewModule": "gift-preview",
-    "gift": 5
+    number: 5,
+    id: "snowflakes",
+    title: "Снежинки",
+    action: "Открыть",
+    module: "day-05",
+    moduleFile: "js/activities/day-05.js",
+    dataFiles: ["js/data/day-05-gallery.js"],
+    lazyDataFiles: ["js/data/day-05-downloads.js"],
+    cssFile: "css/day-05.css",
+    status: "approved-v67",
+    previewModule: "gift-preview",
+    gift: 5,
   },
   {
-    "number": 6,
-    "id": "films",
-    "title": "Угадай фильм",
-    "action": "Играть",
-    "module": "day-06",
-    "previewModule": "gift-preview",
-    "gift": 6
+    number: 6,
+    id: "films",
+    title: "Угадай фильм",
+    action: "Играть",
+    module: "day-06",
+    moduleFile: "js/activities/day-06.js",
+    dataFiles: ["js/data/day-06.js"],
+    serviceFiles: [
+      "js/activities/day-06-rules.js",
+      "js/day-06-services.js",
+      "js/film-images.js",
+      "js/activities/day-06-layout.js",
+    ],
+    cssFile: "css/day-06.css",
+    supportCssFiles: ["css/day-06-ui.css"],
+    status: "implementation-v74",
+    previewModule: "gift-preview",
+    gift: 6,
   },
   {
-    "number": 7,
-    "id": "cookies",
-    "title": "Имбирное печенье",
-    "action": "Открыть",
-    "module": "day-07",
-    "downloadService": "Day07Download",
-    "previewModule": "gift-preview",
-    "gift": 7
+    number: 7,
+    id: "cookies",
+    title: "Имбирное печенье",
+    action: "Открыть",
+    module: "day-07",
+    moduleFile: "js/activities/day-07.js",
+    dataFiles: [
+      "js/data/day-07-recipe.js",
+      "js/data/day-07-art.js",
+      "js/data/day-07-decor.js",
+    ],
+    lazyDataFiles: ["js/data/day-07-pdf.js"],
+    downloadService: "Day07Download",
+    serviceFiles: ["js/day-07-download.js"],
+    resourceFile: "assets/downloads/day-07/ginger-cookies.pdf",
+    cssFile: "css/day-07.css",
+    supportCssFiles: ["css/day-07-findings.css"],
+    status: "implementation-v69",
+    previewModule: "gift-preview",
+    gift: 7,
   },
   {
-    "number": 8,
-    "id": "salad",
-    "title": "Какой вы новогодний салат?",
-    "action": "Играть",
-    "module": "day-08",
-    "previewModule": "gift-preview",
-    "gift": 8
+    number: 8,
+    id: "salad",
+    title: "Какой вы новогодний салат?",
+    action: "Играть",
+    module: "day-08",
+    moduleFile: "js/activities/day-08.js",
+    dataFiles: ["js/data/day-08-scenes.js", "js/data/day-08.js"],
+    cssFile: "css/day-08.css",
+    status: "implementation-v102",
+    previewModule: "gift-preview",
+    gift: 8,
+    serviceFiles: [
+      "js/activities/day-08-rules.js",
+      "js/day-08-services.js",
+      "js/activities/day-08-layout.js",
+      "js/activities/day-08-ui.js",
+    ],
+    supportCssFiles: ["css/day-08-full-design.css", "css/day-08-runtime.css"],
   },
   {
-    "number": 9,
-    "id": "songs",
-    "title": "Угадай песню",
-    "action": "Играть",
-    "module": "day-09",
-    "previewModule": "gift-preview",
-    "gift": 9
+    number: 9,
+    id: "songs",
+    title: "Угадай песню",
+    action: "Играть",
+    module: "day-09",
+    moduleFile: "js/activities/day-09.js",
+    dataFiles: ["js/data/day-09-songs.js", "js/data/day-09-art-grids.js"],
+    cssFile: "css/day-09.css",
+    status: "implementation-v72",
+    previewModule: "gift-preview",
+    gift: 9,
   },
   {
-    "number": 10,
-    "id": "avatar",
-    "title": "Отпускная аватарка",
-    "action": "Редактор",
-    "module": "day-10",
-    "previewModule": "gift-preview",
-    "gift": 10
-  }
+    number: 10,
+    id: "avatar",
+    title: "Отпускная аватарка",
+    action: "Редактор",
+    module: "day-10",
+    moduleFile: "js/activities/day-10.js",
+    dataFiles: [
+      "js/data/day-10-config.js",
+      "js/data/day-10-copy.js",
+      "js/data/day-10-newyear-data.js",
+      "js/data/day-10-sea-data.js",
+      "js/data/day-10-nature-data.js",
+      "js/data/day-10-demo-data.js",
+    ],
+    cssFile: "css/day-10.css",
+    status: "implementation-v80",
+    previewModule: "gift-preview",
+    gift: 10,
+  },
 ];
 // Бонус шкатулки отдельно от десяти дней; текущий Excel содержит пример отметок.
 window.AdventBonus = {
@@ -948,156 +861,99 @@ window.AdventAudio = {
 };
 
 ;
-/* js/data/music-map.js */
-// Исходная дорожка 44,1 кГц. 576 отсчётов задержки кодера, 529 декодера, 47 остатка.
-window.MusicMap = [{"from":357,"to":180914,"skip":1105,"samples":662447},{"from":177154,"to":361473,"skip":13824,"samples":663552},{"from":357712,"to":542031,"skip":13824,"samples":663552},{"from":538270,"to":722589,"skip":13824,"samples":663552},{"from":718829,"to":903148,"skip":13824,"samples":663552},{"from":899387,"to":1083706,"skip":13824,"samples":663552},{"from":1079946,"to":1264265,"skip":13824,"samples":663552},{"from":1260504,"to":1444823,"skip":13824,"samples":663552},{"from":1441062,"to":1625381,"skip":13824,"samples":663552},{"from":1621621,"to":1805940,"skip":13824,"samples":663552},{"from":1802179,"to":1986498,"skip":13824,"samples":663552},{"from":1982737,"to":2167056,"skip":13824,"samples":663552},{"from":2163296,"to":2347615,"skip":13824,"samples":663552},{"from":2343854,"to":2528173,"skip":13824,"samples":663552},{"from":2524413,"to":2708732,"skip":13824,"samples":663552},{"from":2704971,"to":2889290,"skip":13824,"samples":663552},{"from":2885529,"to":3069848,"skip":13824,"samples":663552},{"from":3066088,"to":3250407,"skip":13824,"samples":663552},{"from":3246646,"to":3430965,"skip":13824,"samples":663552},{"from":3427204,"to":3611523,"skip":13824,"samples":663552},{"from":3607763,"to":3792082,"skip":13824,"samples":663552},{"from":3788321,"to":3972640,"skip":13824,"samples":663552},{"from":3968879,"to":4153198,"skip":13824,"samples":663552},{"from":4149438,"to":4333757,"skip":13824,"samples":663552},{"from":4329996,"to":4514315,"skip":13824,"samples":663552},{"from":4510555,"to":4694874,"skip":13824,"samples":663552},{"from":4691113,"to":4875432,"skip":13824,"samples":663552},{"from":4871671,"to":5055990,"skip":13824,"samples":663552},{"from":5052230,"to":5236549,"skip":13824,"samples":663552},{"from":5232788,"to":5417107,"skip":13824,"samples":663552},{"from":5413346,"to":5597665,"skip":13824,"samples":663552},{"from":5593905,"to":5778224,"skip":13824,"samples":663552},{"from":5774463,"to":5958782,"skip":13824,"samples":663552},{"from":5955022,"to":6139341,"skip":13824,"samples":663552},{"from":6135580,"to":6319899,"skip":13824,"samples":663552},{"from":6316138,"to":6500457,"skip":13824,"samples":663552},{"from":6496697,"to":6681016,"skip":13824,"samples":663552},{"from":6677255,"to":6861574,"skip":13824,"samples":663552},{"from":6857813,"to":6878188,"skip":13824,"samples":61009}];
-
-;
 /* js/room-sound.js */
 "use strict";
-// Сетевая пластинка. Читаем небольшой законченный участок исходного MP3 и
-// планируем стык по времени AudioContext. Элемент audio с бесконечным буфером
-// не нужен. Локальный запуск продолжает пользоваться самим MP3.
-window.RoomSound = (() => {
-  const Context = window.AudioContext || window.webkitAudioContext;
-  const online = /^https?:$/.test(location.protocol);
-  const chunks = MusicMap, rate = 44100;
-  let context, previous, full;
-  const bytes = new Map();
-  const url = AdventAudio.music.file;
-  const duration = chunks.reduce((t, c) => t + c.samples, 0) / rate;
-  function unlock() {
-    if (!online || !Context || context === false) return;
-    try {
-      context ||= new Context();
-      if (context.state !== "running") context.resume().catch(() => {});
-    } catch { context = false; }
-  }
-  // Браузер может сохранить полные блоки в CacheStorage. Не пишем туда
-  // оборванные ответы и не требуем доступности дискового кеша.
-  async function read(index, signal) {
-    const {from,to} = chunks[index];
-    if (bytes.has(index)) return bytes.get(index);
-    if (full) return full.slice(from,to+1);
-    const key = new URL(url,location.href);
-    key.search = "?clip=144-"+from+"-"+to;
-    let cache, data;
-    try {
-      cache = await caches.open("room-mp3-"+new URL(".",location.href).pathname);
-      data = await (await cache.match(key))?.arrayBuffer();
-    } catch {}
-    if (data?.byteLength !== to-from+1) {
-      let response;
-      for (let attempt=0;attempt<2;attempt++) {
-        try {
-          response = await fetch(url,{headers:{Range:"bytes="+from+"-"+to},signal,priority:"low"});
-          if (!response.ok) throw Error("music "+response.status);
-          data = await response.arrayBuffer();
-          break;
-        } catch(error) {
-          if(signal.aborted || attempt || response?.status===404)throw error;
-          await new Promise(resolve=>setTimeout(resolve,250));
-        }
-      }
-      if (response.status === 200 && data.byteLength === chunks.at(-1).to+1) {
-        full = data;
-        return full.slice(from,to+1);
-      }
-      if (data.byteLength !== to-from+1) throw Error("Incomplete music");
-      cache?.put(key,new Response(data)).catch(()=>{});
-    }
-    bytes.set(index, data);
-    return data;
-  }
-  async function decode(index, signal) {
-    if (previous?.index === index) return previous.buffer;
-    const data = await read(index,signal);
-    if (signal.aborted) throw signal.reason;
-    const buffer = await context.decodeAudioData(data.slice(0));
-    if (buffer.duration + .001 < (chunks[index].skip+chunks[index].samples)/rate)
-      throw Error("Unexpected MP3 duration");
-    return buffer;
-  }
-  function create(config, notify) {
-    const gain = context.createGain();
-    gain.gain.value = config.volume;
-    gain.connect(context.destination);
-    let controller, timer, paused = true, offset = 0, cursor = 0, serial = 0;
-    const queue = [];
-    function position() {
-      const current = queue.filter(e => e.at <= context.currentTime).at(-1);
-      return current ? {index:current.index, seconds:Math.min(chunks[current.index].samples/rate,
-        current.offset + context.currentTime-current.at)} : {index:cursor,seconds:offset};
-    }
-    function pause() {
-      serial++;
-      if (paused) return;
-      const pos = position();
-      cursor = pos.index;
-      offset = pos.seconds;
-      const active = queue.find(item => item.index === cursor);
-      if (active) previous = {index:cursor,buffer:active.source.buffer};
-      paused = true;
-      clearTimeout(timer);
-      controller?.abort();
-      for(const item of queue.splice(0)) { item.source.stop(); item.source.disconnect(); }
-    }
-    async function schedule(index, start, when, signal) {
-      const timeout = setTimeout(()=>{if(!signal.aborted)controller.abort()},30000);
-      let buffer;
-      try { buffer = await decode(index,signal); } finally { clearTimeout(timeout); }
-      if (paused || signal.aborted) throw new DOMException("Stopped","AbortError");
-      const chunk = chunks[index];
-      const source = context.createBufferSource();
-      source.buffer = buffer;
-      source.connect(gain);
-      const at = Math.max(context.currentTime + .015, when);
-      const length = chunk.samples/rate-start;
-      queue.push({source,at,index,offset:start});
-      source.onended = () => {
-        const i = queue.findIndex(item=>item.source===source);
-        if(i>=0) {
-          queue.splice(i,1);
-          cursor = (index+1)%chunks.length;
-          offset = 0;
-        }
-        source.disconnect();
-      };
-      source.start(at, chunk.skip/rate + start, length);
-      // Не скачиваем остаток записи, если пользователь сразу открывает игру.
-      const end = at + length;
-      timer = setTimeout(function ahead(){
-        if (paused || signal.aborted) return;
-        if (context.currentTime + 5 < end) { timer=setTimeout(ahead,500); return; }
-        schedule((index+1)%chunks.length,0,end,signal).catch(()=>{
-          if(controller.signal===signal&&!paused){pause();notify()}
-        });
-      }, Math.max(0,(end-context.currentTime-5)*1000));
-    }
-    return {
-      get paused(){return paused}, get ended(){return false},
-      get currentTime(){
-        const p = position();
-        return chunks.slice(0,p.index).reduce((t,c)=>t+c.samples,0)/rate + p.seconds;
-      },
-      loop:config.loop, volume:config.volume, duration, pause,
-      async play(){
-        const call=++serial;
-        unlock();
-        if (context.state !== "running") {
-          await Promise.race([context.resume(),new Promise(resolve=>setTimeout(resolve,550))]);
-          if (context.state !== "running") throw new DOMException("Tap to play","NotAllowedError");
-        }
-        if (serial!==call || !paused) return;
-        if (chunks[cursor].samples/rate-offset < .002) {cursor=(cursor+1)%chunks.length;offset=0}
-        paused = false;
-        const token = controller = new AbortController();
-        try { await schedule(cursor,offset,0,token.signal); }
-        catch(e){ if(controller===token)pause(); throw e; }
-      }
-    };
-  }
-  return {unlock, create, available:()=>!!context};
+// Один AudioContext для фрагментов викторины. Меняется только содержимое
+// декодированного буфера. Телефон не открывает медиапоток на каждый вопрос.
+window.RoomSound=(()=>{
+ const Context=window.AudioContext||window.webkitAudioContext;
+ let context;
+ function unlock(){
+   if(!Context)return;
+   try{
+     context ||= new Context();
+     if(context.state!=="running")context.resume().catch(()=>{});
+   }catch{}
+ }
+ class Channel extends EventTarget{
+   constructor(){super();this.src="";this.paused=true;this.ended=false;this.offset=0;this.epoch=0;this.volume=1;this.loop=false}
+   get duration(){return this.decoded?.duration||NaN}
+   get currentTime(){return this.paused?this.offset:(context.currentTime-this.startedAt)%this.duration}
+   set currentTime(t){this.offset=t}
+   getAttribute(name){return this[name]||null}
+   removeAttribute(name){if(name==="src"){this.pause();this.src="";this.decoded=null}}
+   load(){this.pause();this.error=null;this.offset=0;this.ended=false}
+   pause(){
+     this.epoch++;
+     if(this.paused)return;
+     this.offset=this.currentTime;this.paused=true;
+     this.node.onended=null;this.node.stop();this.node.disconnect();this.gain.disconnect();
+     this.dispatchEvent(new Event("pause"));
+   }
+   async play(){
+     const token=++this.epoch;
+     unlock();
+     if(context.state!=="running")await Promise.race([context.resume(),new Promise(r=>setTimeout(r,500))]);
+     if(context.state!=="running")throw new DOMException("Tap","NotAllowedError");
+     if(!this.paused||token!==this.epoch)return;
+     const file=this.src;
+     if(!this.decoded||this.key!==file){
+       const blob=AdventFiles.sound(file);
+       const data=await blob.arrayBuffer();
+       if(token!==this.epoch)return;
+       const buffer=await context.decodeAudioData(data);
+       if(token!==this.epoch)return;
+       this.decoded=buffer;this.key=file;
+     }
+     const node=this.node=context.createBufferSource();
+     this.gain=context.createGain();this.gain.gain.value=this.volume;
+     this.gain.connect(context.destination);node.connect(this.gain);
+     node.buffer=this.decoded;
+     if(this.ended||this.offset>=this.duration)this.offset=0;
+     this.startedAt=context.currentTime-this.offset;
+     this.paused=false;this.ended=false;
+     node.onended=()=>{
+       if(token!==this.epoch)return;
+       this.ended=true;this.paused=true;this.offset=this.duration;
+       node.disconnect();this.gain.disconnect();this.dispatchEvent(new Event("ended"));
+     };
+     node.start(0,this.offset);this.dispatchEvent(new Event("playing"));
+   }
+ }
+ function player(){
+   if(Context)return new Channel();
+   const el=new Audio();el.preload="none";return el;
+ }
+ // Сама пластинка загружается только при ручном включении, один раз.
+ // Длинная запись остаётся сжатой в памяти, без циклических сетевых Range.
+ function create(config,notify){
+   const audio=new Audio();audio.loop=config.loop;audio.volume=config.volume;
+   let task,token=0;
+   const src=new URL(config.file,location.href);
+   async function get(){
+     const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),90000);
+     try{
+       const response=await fetch(src,{signal:abort.signal,cache:"force-cache"});
+       if(!response.ok)throw Error("music "+response.status);
+       const data=await response.blob();if(!data.size)throw Error("empty");
+       return URL.createObjectURL(data);
+     }finally{clearTimeout(timer)}
+   }
+   audio.addEventListener("error",notify);
+   return {get paused(){return audio.paused},get currentTime(){return audio.currentTime},
+     get duration(){return audio.duration},get loop(){return audio.loop},get volume(){return audio.volume},
+     pause(){token++;audio.pause()},
+     async play(){
+       const n=++token;
+       if(!audio.src){
+         const local=await(task||=get().catch(e=>{task=null;throw e}));
+         if(token!==n)return;
+         audio.src=local;
+       }
+       await audio.play();
+     }};
+ }
+ return {player,create,local:!!Context,unlock,available:()=>location.protocol!=="file:"};
 })();
 
 ;
@@ -1113,7 +969,7 @@ window.AdventMedia = (() => {
   const channels = {
     music: {
       config: AdventAudio.music,
-      wanted: true,
+      wanted: false,
       audio: null,
       pending: null,
       serial: 0,
@@ -1150,7 +1006,7 @@ window.AdventMedia = (() => {
     audio.preload = "none";
     // Фоновую музыку браузер читает по мере воспроизведения. Канал фрагментов
     // викторины и короткое мурлыканье сохраняют свой режим работы.
-    if (kind === "music" || location.protocol === "file:") audio.src = channel.config.file;
+    audio.src = kind==="music" ? channel.config.file : AdventFiles.get(channel.config.file);
     audio.volume = channel.config.volume;
     audio.loop = channel.config.loop;
     if (kind === "purr")
@@ -1216,7 +1072,7 @@ window.AdventMedia = (() => {
   }
   return {
     fragment() {
-      if (!fragment) { fragment = new Audio(); fragment.preload = "none"; }
+      if (!fragment) fragment = RoomSound.player();
       return fragment;
     },
     releaseFragment() {
@@ -1226,6 +1082,7 @@ window.AdventMedia = (() => {
     configure(value) {
       active = value.active;
       if (active && fragment) fragment.pause();
+      if(!value.purrActive)channels.purr.wanted=false;
       purrActive = value.purrActive;
       sound = value.sound;
       sync();
@@ -1269,7 +1126,7 @@ window.AdventMedia = (() => {
     allowMusic() { roomReady = true; sync(); },
     unlock() {
       interacted = true;
-      if(sound && (active || !roomReady || channels.music.buffered)) RoomSound.unlock();
+      if(sound && channels.music.wanted) RoomSound.unlock();
       // Повтор play выполняется внутри жеста, даже если первый отказ ещё ожидается.
       for (const c of Object.values(channels)) {
         if (!desired(c) || !c.audio?.paused) continue;
@@ -1339,498 +1196,41 @@ window.AdventGiftArt = (() => {
 })();
 
 ;
-/* js/data/displays.js */
-"use strict";
-// Сгенерировано tools/variants.cjs
-window.DisplayAssets = {
-  "sizes": {
-    "assets/layers/base.webp": {
-      "large": "assets/displays/large/layers/base.webp"
-    },
-    "assets/layers/book.webp": {
-      "large": "assets/displays/large/layers/book.webp"
-    },
-    "assets/layers/cat-eyes.webp": {
-      "large": "assets/displays/large/layers/cat-eyes.webp"
-    },
-    "assets/layers/cat.webp": {
-      "large": "assets/displays/large/layers/cat.webp"
-    },
-    "assets/layers/chest-body.webp": {
-      "large": "assets/displays/large/layers/chest-body.webp"
-    },
-    "assets/layers/chest-lid.webp": {
-      "large": "assets/displays/large/layers/chest-lid.webp"
-    },
-    "assets/layers/chest-open-lid.webp": {
-      "large": "assets/displays/large/layers/chest-open-lid.webp"
-    },
-    "assets/layers/chest-tray.webp": {
-      "large": "assets/displays/large/layers/chest-tray.webp"
-    },
-    "assets/layers/door-back-green.webp": {
-      "large": "assets/displays/large/layers/door-back-green.webp"
-    },
-    "assets/layers/door-back-red.webp": {
-      "large": "assets/displays/large/layers/door-back-red.webp"
-    },
-    "assets/layers/door-front-green.webp": {
-      "large": "assets/displays/large/layers/door-front-green.webp"
-    },
-    "assets/layers/door-front-red.webp": {
-      "large": "assets/displays/large/layers/door-front-red.webp"
-    },
-    "assets/layers/flame.webp": {
-      "large": "assets/displays/large/layers/flame.webp"
-    },
-    "assets/layers/giftbox-dark.webp": {
-      "large": "assets/displays/large/layers/giftbox-dark.webp"
-    },
-    "assets/layers/giftbox-light.webp": {
-      "large": "assets/displays/large/layers/giftbox-light.webp"
-    },
-    "assets/layers/house.webp": {
-      "large": "assets/displays/large/layers/house.webp"
-    },
-    "assets/layers/interior-portrait.webp": {
-      "large": "assets/displays/large/layers/interior-portrait.webp"
-    },
-    "assets/layers/interior-wide.webp": {
-      "large": "assets/displays/large/layers/interior-wide.webp"
-    },
-    "assets/layers/niche.webp": {
-      "large": "assets/displays/large/layers/niche.webp"
-    },
-    "assets/layers/settings.webp": {
-      "large": "assets/displays/large/layers/settings.webp"
-    },
-    "assets/layers/stand.webp": {
-      "large": "assets/displays/large/layers/stand.webp"
-    },
-    "assets/layers/tag-bell.webp": {
-      "large": "assets/displays/large/layers/tag-bell.webp"
-    },
-    "assets/layers/tag-glasses.webp": {
-      "large": "assets/displays/large/layers/tag-glasses.webp"
-    },
-    "assets/layers/tag-heart.webp": {
-      "large": "assets/displays/large/layers/tag-heart.webp"
-    },
-    "assets/layers/tag-reindeer.webp": {
-      "large": "assets/displays/large/layers/tag-reindeer.webp"
-    },
-    "assets/layers/tag-tree.webp": {
-      "large": "assets/displays/large/layers/tag-tree.webp"
-    },
-    "assets/layers/tonearm.webp": {
-      "large": "assets/displays/large/layers/tonearm.webp"
-    },
-    "assets/layers/tree.webp": {
-      "large": "assets/displays/large/layers/tree.webp"
-    },
-    "assets/layers/window-frame.webp": {
-      "large": "assets/displays/large/layers/window-frame.webp"
-    },
-    "assets/layers/window-landscape.webp": {
-      "small": "assets/displays/small/layers/window-landscape.webp",
-      "large": "assets/displays/large/layers/window-landscape.webp"
-    },
-    "assets/layers/window-frost.webp": {
-      "small": "assets/displays/small/layers/window-frost.webp",
-      "large": "assets/displays/large/layers/window-frost.webp"
-    },
-    "assets/images/clean-background.webp": {
-      "large": "assets/displays/large/images/clean-background.webp"
-    },
-    "assets/images/room-proof.jpg": {
-      "small": "assets/displays/small/images/room-proof.webp"
-    },
-    "assets/scene/office-portrait.webp": {
-      "small": "assets/displays/small/scene/office-portrait.webp"
-    },
-    "assets/images/day-04/reference-scene-07.webp": {
-      "small": "assets/displays/small/images/day-04/reference-scene-07.webp"
-    },
-    "assets/images/day-04/result-traditions-14.webp": {
-      "small": "assets/displays/small/images/day-04/result-traditions-14.webp"
-    },
-    "assets/images/day-04/full-13/01-sauna.webp": {
-      "small": "assets/displays/small/images/day-04/full-13/01-sauna.webp"
-    },
-    "assets/images/day-04/full-13/02-colombia.webp": {
-      "small": "assets/displays/small/images/day-04/full-13/02-colombia.webp"
-    },
-    "assets/images/day-04/full-13/03-spain.webp": {
-      "small": "assets/displays/small/images/day-04/full-13/03-spain.webp"
-    },
-    "assets/images/day-04/full-13/04-vasilopita.webp": {
-      "small": "assets/displays/small/images/day-04/full-13/04-vasilopita.webp"
-    },
-    "assets/images/day-04/full-13/05-department-store.webp": {
-      "small": "assets/displays/small/images/day-04/full-13/05-department-store.webp"
-    },
-    "assets/images/day-04/full-13/07-old-new-year-v2.webp": {
-      "small": "assets/displays/small/images/day-04/full-13/07-old-new-year-v2.webp"
-    },
-    "assets/images/day-04/full-13/08-tio.webp": {
-      "small": "assets/displays/small/images/day-04/full-13/08-tio.webp"
-    },
-    "assets/images/day-04/full-13/09-krampus.webp": {
-      "small": "assets/displays/small/images/day-04/full-13/09-krampus.webp"
-    },
-    "assets/images/day-04/full-13/10-christmas-tree-v3.webp": {
-      "small": "assets/displays/small/images/day-04/full-13/10-christmas-tree-v3.webp"
-    },
-    "assets/images/day-05/snowflakes-background.webp": {
-      "small": "assets/displays/small/images/day-05/snowflakes-background.webp"
-    },
-    "assets/images/day-08/design-options/abstract-salad-transparent.webp": {
-      "small": "assets/displays/small/images/day-08/design-options/abstract-salad-transparent.webp"
-    },
-    "assets/images/day-08/integrated-results/A.webp": {
-      "small": "assets/displays/small/images/day-08/integrated-results/A.webp"
-    },
-    "assets/images/day-08/integrated-results/K.webp": {
-      "small": "assets/displays/small/images/day-08/integrated-results/K.webp"
-    },
-    "assets/images/day-08/integrated-results/M.webp": {
-      "small": "assets/displays/small/images/day-08/integrated-results/M.webp"
-    },
-    "assets/images/day-08/integrated-results/O.webp": {
-      "small": "assets/displays/small/images/day-08/integrated-results/O.webp"
-    },
-    "assets/images/day-08/integrated-results/S.webp": {
-      "small": "assets/displays/small/images/day-08/integrated-results/S.webp"
-    },
-    "assets/images/day-08/scenes/cover-extension.webp": {
-      "small": "assets/displays/small/images/day-08/scenes/cover-extension.webp"
-    },
-    "assets/images/day-08/scenes/cover-scene.webp": {
-      "small": "assets/displays/small/images/day-08/scenes/cover-scene.webp"
-    },
-    "assets/images/day-08/scenes/result-extension.webp": {
-      "small": "assets/displays/small/images/day-08/scenes/result-extension.webp"
-    }
-  },
-  "bytes": {
-    "assets/displays/large/layers/book.webp": 7946,
-    "assets/displays/large/layers/cat-eyes.webp": 4496,
-    "assets/displays/large/layers/cat.webp": 52718,
-    "assets/displays/large/layers/chest-body.webp": 18540,
-    "assets/displays/large/layers/chest-lid.webp": 14638,
-    "assets/displays/large/layers/chest-open-lid.webp": 18950,
-    "assets/displays/large/layers/chest-tray.webp": 12488,
-    "assets/displays/large/layers/door-back-green.webp": 9574,
-    "assets/displays/large/layers/door-back-red.webp": 10702,
-    "assets/displays/large/layers/door-front-green.webp": 19210,
-    "assets/displays/large/layers/door-front-red.webp": 18758,
-    "assets/displays/large/layers/flame.webp": 1866,
-    "assets/displays/large/layers/giftbox-dark.webp": 33344,
-    "assets/displays/large/layers/giftbox-light.webp": 63842,
-    "assets/displays/large/layers/house.webp": 368958,
-    "assets/displays/large/layers/base.webp": 637088,
-    "assets/displays/large/layers/interior-portrait.webp": 752470,
-    "assets/displays/large/layers/niche.webp": 19458,
-    "assets/displays/large/layers/settings.webp": 8250,
-    "assets/displays/large/layers/stand.webp": 10706,
-    "assets/displays/large/layers/interior-wide.webp": 711374,
-    "assets/displays/large/layers/tag-bell.webp": 9120,
-    "assets/displays/large/layers/tag-glasses.webp": 5336,
-    "assets/displays/large/layers/tag-heart.webp": 5240,
-    "assets/displays/large/layers/tag-reindeer.webp": 12476,
-    "assets/displays/large/layers/tag-tree.webp": 11950,
-    "assets/displays/large/layers/tonearm.webp": 4850,
-    "assets/displays/large/layers/window-frame.webp": 56364,
-    "assets/displays/small/layers/window-landscape.webp": 119690,
-    "assets/displays/large/layers/tree.webp": 203600,
-    "assets/displays/small/layers/window-frost.webp": 169516,
-    "assets/displays/large/layers/window-landscape.webp": 591100,
-    "assets/displays/large/layers/window-frost.webp": 762720,
-    "assets/displays/large/images/clean-background.webp": 621524,
-    "assets/displays/small/images/room-proof.webp": 140270,
-    "assets/displays/small/images/day-04/reference-scene-07.webp": 162094,
-    "assets/displays/small/scene/office-portrait.webp": 700882,
-    "assets/displays/small/images/day-04/result-traditions-14.webp": 90346,
-    "assets/displays/small/images/day-04/full-13/01-sauna.webp": 156462,
-    "assets/displays/small/images/day-04/full-13/02-colombia.webp": 191346,
-    "assets/displays/small/images/day-04/full-13/03-spain.webp": 165600,
-    "assets/displays/small/images/day-04/full-13/04-vasilopita.webp": 199838,
-    "assets/displays/small/images/day-04/full-13/05-department-store.webp": 185618,
-    "assets/displays/small/images/day-04/full-13/07-old-new-year-v2.webp": 139852,
-    "assets/displays/small/images/day-04/full-13/08-tio.webp": 152138,
-    "assets/displays/small/images/day-04/full-13/09-krampus.webp": 170228,
-    "assets/displays/small/images/day-04/full-13/10-christmas-tree-v3.webp": 114920,
-    "assets/displays/small/images/day-05/snowflakes-background.webp": 104864,
-    "assets/displays/small/images/day-08/integrated-results/A.webp": 158936,
-    "assets/displays/small/images/day-08/design-options/abstract-salad-transparent.webp": 176722,
-    "assets/displays/small/images/day-08/integrated-results/K.webp": 152972,
-    "assets/displays/small/images/day-08/integrated-results/M.webp": 158994,
-    "assets/displays/small/images/day-08/integrated-results/O.webp": 152406,
-    "assets/displays/small/images/day-08/integrated-results/S.webp": 155832,
-    "assets/displays/small/images/day-08/scenes/cover-scene.webp": 117116,
-    "assets/displays/small/images/day-08/scenes/cover-extension.webp": 141212,
-    "assets/displays/small/images/day-08/scenes/result-extension.webp": 170730,
-    "assets/layers/base.webp": 1195902,
-    "assets/layers/book.webp": 5466,
-    "assets/layers/cat-eyes.webp": 1896,
-    "assets/layers/cat.webp": 42524,
-    "assets/layers/chest-body.webp": 21674,
-    "assets/layers/chest-lid.webp": 12890,
-    "assets/layers/chest-open-lid.webp": 18830,
-    "assets/layers/chest-tray.webp": 10178,
-    "assets/layers/door-back-green.webp": 8132,
-    "assets/layers/door-back-red.webp": 8668,
-    "assets/layers/door-front-green.webp": 18622,
-    "assets/layers/door-front-red.webp": 18204,
-    "assets/layers/flame.webp": 716,
-    "assets/layers/giftbox-dark.webp": 27584,
-    "assets/layers/giftbox-light.webp": 54050,
-    "assets/layers/house.webp": 452466,
-    "assets/layers/interior-portrait.webp": 278700,
-    "assets/layers/interior-wide.webp": 239250,
-    "assets/layers/lights-1.webp": 8914,
-    "assets/layers/lights-2.webp": 7612,
-    "assets/layers/lights-3.webp": 8040,
-    "assets/layers/niche.webp": 20618,
-    "assets/layers/record.webp": 6102,
-    "assets/layers/settings.webp": 5658,
-    "assets/layers/snow-globe.webp": 85018,
-    "assets/layers/stand.webp": 10080,
-    "assets/layers/tag-bell.webp": 4878,
-    "assets/layers/tag-glasses.webp": 3838,
-    "assets/layers/tag-heart.webp": 3926,
-    "assets/layers/tag-reindeer.webp": 5584,
-    "assets/layers/tag-tree.webp": 5500,
-    "assets/layers/tonearm.webp": 2134,
-    "assets/layers/tree.webp": 145880,
-    "assets/layers/window-frame.webp": 61258,
-    "assets/layers/window-frost.webp": 868258,
-    "assets/layers/window-landscape.webp": 1827970,
-    "assets/mobile/layers/base.webp": 101578,
-    "assets/mobile/layers/book.webp": 1862,
-    "assets/mobile/layers/cat-eyes.webp": 1124,
-    "assets/mobile/layers/cat.webp": 10204,
-    "assets/mobile/layers/chest-body.webp": 3992,
-    "assets/mobile/layers/chest-lid.webp": 3252,
-    "assets/mobile/layers/chest-open-lid.webp": 4206,
-    "assets/mobile/layers/chest-tray.webp": 2876,
-    "assets/mobile/layers/door-back-green.webp": 2560,
-    "assets/mobile/layers/door-back-red.webp": 2796,
-    "assets/mobile/layers/door-front-green.webp": 4128,
-    "assets/mobile/layers/door-front-red.webp": 4100,
-    "assets/mobile/layers/flame.webp": 490,
-    "assets/mobile/layers/giftbox-dark.webp": 6828,
-    "assets/mobile/layers/giftbox-light.webp": 14564,
-    "assets/mobile/layers/house.webp": 68548,
-    "assets/mobile/layers/lights-1.webp": 6670,
-    "assets/mobile/layers/lights-2.webp": 5822,
-    "assets/mobile/layers/lights-3.webp": 5928,
-    "assets/mobile/layers/niche.webp": 4040,
-    "assets/mobile/layers/record.webp": 1648,
-    "assets/mobile/layers/settings.webp": 1924,
-    "assets/mobile/layers/stand.webp": 1900,
-    "assets/mobile/layers/tag-bell.webp": 2208,
-    "assets/mobile/layers/tag-glasses.webp": 1426,
-    "assets/mobile/layers/tag-heart.webp": 1250,
-    "assets/mobile/layers/tag-reindeer.webp": 2376,
-    "assets/mobile/layers/tag-tree.webp": 2434,
-    "assets/mobile/layers/tonearm.webp": 1076,
-    "assets/mobile/layers/tree.webp": 37996,
-    "assets/mobile/layers/window-frame.webp": 10072,
-    "assets/mobile/layers/window-frost.webp": 645716,
-    "assets/mobile/layers/window-landscape.webp": 274836,
-    "assets/images/clean-background.webp": 1147356,
-    "assets/images/day-background.webp": 638106,
-    "assets/images/flowering-january.webp": 1121984,
-    "assets/images/modal-tags.webp": 1052252,
-    "assets/images/room-proof.jpg": 855245,
-    "assets/images/tracker-growth-atlas.webp": 541006,
-    "assets/mobile/images/clean-background.webp": 99854,
-    "assets/mobile/images/modal-tags.webp": 312996,
-    "assets/mobile/images/room-proof.webp": 395108,
-    "assets/mobile/images/tracker-growth-atlas.webp": 184988,
-    "assets/gifts-atlas.webp": 1190798,
-    "assets/mobile/gifts-atlas.webp": 333946
-  },
-  "shared": {
-    "binary": "assets/displays/small/shared-v140.bin",
-    "bytes": 486501,
-    "keys": [
-      "assets/mobile/layers/book.webp",
-      "assets/mobile/layers/cat-eyes.webp",
-      "assets/mobile/layers/cat.webp",
-      "assets/mobile/layers/chest-body.webp",
-      "assets/mobile/layers/chest-lid.webp",
-      "assets/mobile/layers/chest-open-lid.webp",
-      "assets/mobile/layers/chest-tray.webp",
-      "assets/mobile/layers/door-back-green.webp",
-      "assets/mobile/layers/door-back-red.webp",
-      "assets/mobile/layers/door-front-green.webp",
-      "assets/mobile/layers/door-front-red.webp",
-      "assets/mobile/layers/flame.webp",
-      "assets/mobile/layers/giftbox-dark.webp",
-      "assets/mobile/layers/giftbox-light.webp",
-      "assets/mobile/layers/house.webp",
-      "assets/mobile/layers/niche.webp",
-      "assets/mobile/layers/settings.webp",
-      "assets/mobile/layers/stand.webp",
-      "assets/mobile/layers/tag-bell.webp",
-      "assets/mobile/layers/tag-glasses.webp",
-      "assets/mobile/layers/tag-heart.webp",
-      "assets/mobile/layers/tag-reindeer.webp",
-      "assets/mobile/layers/tag-tree.webp",
-      "assets/mobile/layers/tonearm.webp",
-      "assets/mobile/gifts-atlas.webp"
-    ]
-  }
-};
-
-;
 /* js/display-policy.js */
 "use strict";
-// Выбираем по видимой области курса. Экран компьютера и размеры окна плеера могут отличаться.
 window.RoomMedia=(()=>{
-  const {sizes,bytes,shared}=DisplayAssets;
-  AdventMobilePacks.shared=shared;
-  const host=document.getElementById("room-view"),extension=document.getElementById("extension");
-  const channel="advent-viewport-v125";
-  const tell=(type,detail={})=>parent.postMessage({channel,type,...detail},"*");
-  const modest=()=>Boolean(navigator.connection?.saveData ||
-    /(^|-)2g$/.test(navigator.connection?.effectiveType||"") ||
-    window.AdventState?.get().settings.light);
-  function profile(){
-    const w=innerWidth,h=innerHeight,dpr=Math.min(3,devicePixelRatio||1);
-    const upright=h>w,shape=!upright?"landscape":w/h>935/1683+.00001?"wide":"portrait";
-    const physical=dpr*(upright?Math.min(w,h*935/1683):Math.min(w,h*1672/941));
-    const small=modest()||Math.max(w,h)<=1200||Math.min(w,h)<=560;
-    // У телефона с DPR 3 после поворота не должен включаться настольный набор 4К.
-    const large=!small && physical>(upright?1450:2050);
-    const tier=large?"large":small?"small":"original";
-    const extra=!upright && Math.max(Math.abs(w-h*1672/941),Math.abs(h-w*941/1672))>1.1;
-    return {tier,shape,extra,key:[tier,shape,+extra].join("-")};
-  }
-  const lightFile=src=>PhoneResources[src]||sizes[src]?.small||AdventMobileImages[src]||src;
-  const choose=(src,tier)=>tier==="small"?lightFile(src):sizes[src]?.[tier]||src;
-  const sceneFile=src=>profile().tier==="small"?lightFile(src):src;
-  const applicable=(src,{shape})=>{
-    if(src.endsWith("interior-portrait.webp"))return shape==="portrait";
-    if(src.endsWith("interior-wide.webp"))return shape==="wide";
-    if(/\/(base|window-[^/]+|lights-\d|tree|clean-background)\.webp$/.test(src))return shape==="landscape";
-    return true;
-  };
-  const nodes=()=>Array.from(document.querySelectorAll("#room image[data-resource]"));
-  const extensionFile=extension.dataset.src;
-  let current=null,pending=null,started=false,scheduled=0,showing=false,failed=false;
-  const reduced=new Set();
-  const roomVisible=()=>!host.hidden;
-  async function display(config,priority){
-    const matched=nodes().filter(n=>applicable(n.dataset.resource,config));
-    const sources=[...new Set(matched.map(n=>n.dataset.resource))];
-    // Подтверждение находки готово уже к первому касанию.
-    const tags="assets/images/modal-tags.webp";
-    sources.push(tags);
-    if(config.extra)sources.push(extensionFile);
-    const files=new Map(sources.map(s=>[s,choose(s,config.tier)]));
-    const packed=config.tier==="small" && /^https?:$/.test(location.protocol);
-    const weights=new Map([...files.values()].map(file=>[file,bytes[file]||1]));
-    if(weights.has(files.get(tags))) weights.set(files.get(tags),config.tier==="small"?178922:1052252);
-    const sum=[...weights.values()].reduce((a,b)=>a+b,0);
-    const packedSize=packed?shared.keys.reduce((n,f)=>n+(weights.get(f)||0),0):0;
-    let done=0,last=-1;
-    const progress=n=>{
-      const pct=Math.floor(n*100);
-      if(pct<=last)return;
-      last=pct;tell('room-progress',{fraction:n});
-    };
-    progress(0);
-    if(packed){
-      const stream=e=>progress(.8*packedSize/sum*Math.min(1,e.detail/shared.bytes));
-      addEventListener('advent:room-bytes',stream);
-      try{await AdventLoad.pack("shared",priority)}
-      catch{ /* При недоступном пакете доступны те же отдельные WebP. */ }
-      finally{removeEventListener('advent:room-bytes',stream)}
-    }
-    const images=new Map();
-    await Promise.all(sources.map(async src=>{
-      const file=files.get(src);
-      let image;
-      try{image=await AdventLoad.image(file,priority,true)}
-      catch(error){
-        if(file===src)throw error;
-        image=await AdventLoad.image(src,priority,true);
-        reduced.add(file);files.set(src,src);
-      }
-      images.set(src,image);
-      done+=weights.get(file);
-      progress(Math.min(.98,done/sum));
-    }));
-    if(config.key!==profile().key)return;
-    // Подмена всего набора за один кадр после decode. Не меняем группы и hit-области.
-    for(const n of matched){
-      const url=images.get(n.dataset.resource).src;
-      if(n.getAttribute("href")!==url)n.setAttribute("href",url);
-    }
-    const atlas=document.querySelector("#tag-image image");
-    atlas.setAttribute("href",images.get(tags).src);
-    atlas.removeAttribute("data-src");
-    if(config.extra)extension.src=images.get(extensionFile).src;
-    extension.hidden=!config.extra;
-    await AdventRoomEffects.prepare(Promise.resolve([images.get(RoomAssets.cat.file),images.get(RoomAssets["cat-eyes"].file)]));
-    current={...config,files:Object.fromEntries(files),bytes:sum};
-    progress(1);
-  }
-  function prepare(priority=3){
-    started=true;
-    if(pending)return pending;
-    if(current?.key===profile().key)return Promise.resolve();
-    failed=false;
-    pending=(async()=>{
-      while(current?.key!==profile().key)await display(profile(),priority);
-    })().finally(()=>{pending=null});
-    return pending;
-  }
-  async function update(){
-    scheduled=0;
-    if(!started||!current||!roomVisible())return;
-    if(!pending&&profile().key===current.key){
-      extension.hidden=!current.extra;
-      failed=false;
-      if(showing){showing=false;tell("room-ready")}
-      return;
-    }
-    const timer=setTimeout(()=>{
-      if(!showing&&roomVisible()&&current.shape!==profile().shape){
-        showing=true;tell("enter-room");
-      }
-    },120);
-    try{
-      await prepare();
-      if(showing){showing=false;tell("room-ready")}
-    }catch{
-      if(roomVisible()&&current.shape!==profile().shape){
-        showing=true;failed=true;tell("room-failed");
-      }
-    }finally{clearTimeout(timer)}
-  }
-  function resize(){
-    if(!started||!current||scheduled)return;
-    if(failed&&current.key!==profile().key)return;
-    if(current.key!==profile().key||pending||failed)scheduled=requestAnimationFrame(update);
-    else extension.hidden=!current.extra;
-  }
-  addEventListener("message",e=>{
-    if(failed&&e.source===parent&&e.data?.channel===channel&&e.data.type==="room-retry")update();
-  });
-  // Изменение плотности при переносе окна между мониторами без изменения размеров CSS.
-  function listenDensity(){
-    const q=matchMedia("(resolution: "+devicePixelRatio+"dppx)");
-    q.addEventListener("change",()=>{resize();listenDensity()},{once:true});
-  }
-  listenDensity();
-  return {profile,modest,prepare,resize,sceneFile,settled:async()=>{
-    if(scheduled)await new Promise(r=>requestAnimationFrame(r));
-    await pending;
-  },snapshot:()=>({...current,fallback:[...reduced],loading:!!pending})};
+ const host=document.getElementById("room-view"),extension=document.getElementById("extension");
+ const modest=()=>Boolean(navigator.connection?.saveData||/(^|-)2g$/.test(navigator.connection?.effectiveType||"")||window.AdventState?.get().settings.light);
+ const profile=()=>{
+   const w=innerWidth,h=innerHeight,shape=w>=h?"landscape":w/h>935/1683+.00001?"wide":"portrait";
+   const extra=shape==="landscape"&&Math.max(Math.abs(w-h*1672/941),Math.abs(h-w*941/1672))>1.1;
+   return {shape,extra,key:shape+"-"+Number(extra),tier:({phone:"small",normal:"original",large:"large"})[AdventFiles.tier]};
+ };
+ const sceneFile=AdventFiles.get;
+ let pending,current;
+ async function display(){
+   const nodes=[...document.querySelectorAll("#room image[data-resource]")];
+   const keys=new Set(nodes.map(n=>n.dataset.resource));
+   const tags="assets/images/modal-tags.webp";
+   keys.add(tags);keys.add(extension.dataset.src);
+   const files=Array.from(keys);
+   const images=new Map();
+   let next=0;
+   await Promise.all(Array.from({length:3},async()=>{
+     while(next<files.length){
+       const f=files[next++];images.set(f,await AdventLoad.image(f));
+     }
+   }));
+   for(const node of nodes)node.setAttribute("href",sceneFile(node.dataset.resource));
+   const atlas=document.querySelector("#tag-image image");
+   atlas.setAttribute("href",sceneFile(tags));atlas.removeAttribute("data-src");
+   extension.src=sceneFile(extension.dataset.src);
+   await AdventRoomEffects.prepare(Promise.resolve([images.get(RoomAssets.cat.file),images.get(RoomAssets["cat-eyes"].file)]));
+   current={files:Object.fromEntries(files.map(f=>[f,sceneFile(f)]))};resize();
+ }
+ function resize(){if(current)extension.hidden=!profile().extra}
+ function prepare(){return pending||=display()}
+ return {prepare,sceneFile,modest,profile,resize,settled:()=>pending,snapshot:()=>({...current,...profile(),fallback:[],loading:!!pending&&!current})};
 })();
 
 ;
@@ -2026,7 +1426,9 @@ window.RoomMedia=(()=>{
   for (const [cx,cy,circuit] of bulbs)
     el("circle", {cx,cy,r:1.45,fill:"#fff4ce"}, groups.get("lights-" + circuit));
   const giftboxes = group("giftboxes");
-  png("giftbox-light", giftboxes);
+  const ribbonEdge=el("clipPath",{id:"present-ribbon"},defs);
+  el("path",{d:"M1165 520H1234L1243 515H1255L1264 520H1302L1308 518H1321L1328 520H1381V751H1165Z"},ribbonEdge);
+  png("giftbox-light", giftboxes).setAttribute("clip-path","url(#present-ribbon)");
   png("giftbox-dark", giftboxes);
   // Домик рисуется ПЕРЕД рамой окна, собственным цельным силуэтом.
   const houseShadow = el(
@@ -2295,10 +1697,32 @@ window.RoomMedia=(()=>{
   png("flame", group("flame"));
   // Общий корпус и единое место петли. Два вида крышки — части одного предмета.
   const chest = group("chest");
+  // Сплошная боковина за обеими крышками. Передний кант перекрывает
+  // полупрозрачный край лотка и замыкает корпус по линии замка.
+  const finish = (id, colors, vertical = false) => {
+    const gradient = el("linearGradient",{id,x2:vertical?0:1,y2:vertical?1:0},defs);
+    colors.forEach((color,i)=>el("stop",{offset:i/(colors.length-1),"stop-color":color},gradient));
+    return "url(#"+id+")";
+  };
+  const side = finish("chest-side",["#554527","#393320","#292619","#40321e"]);
+  const wood = finish("chest-panel",["#80703b","#534826","#4a4222","#564723"]);
+  const lip = finish("chest-border",["#ce9652","#8d6839","#67532d","#494022","#332512"],true);
+  const contact = el("radialGradient",{id:"chest-contact"},defs);
+  for(const [offset,opacity] of [[0,.78],[.72,.55],[1,0]])
+    el("stop",{offset,"stop-color":"#190e08","stop-opacity":opacity},contact);
+  el("ellipse",{cx:1260,cy:797,rx:122,ry:13,fill:"url(#chest-contact)"},chest);
+  el("path",{d:"M1162 693L1186 661L1362 657L1363 772L1341 798L1162 795Z",fill:wood},chest);
+  el("path",{d:"M1340 680L1362 657L1363 773L1340 797Z",fill:side},chest);
+  el("path",{d:"M1361 661L1361 710",stroke:"#997041","stroke-width":1.1,opacity:.55},chest);
   png("chest-body", chest);
   const inner = png("chest-open-lid", chest, [1181, 558, 182, 105]),
-    tray = png("chest-tray", chest, [1157, 654, 203, 49]),
-    lid = png("chest-lid", chest);
+    tray = png("chest-tray", chest, [1157, 654, 206, 49]);
+  const rim=el("g",{},chest);
+  el("path",{d:"M1162 695L1341 698L1341 706L1162 703Z",fill:lip},rim);
+  el("path",{d:"M1340 698L1362 660L1362 671L1340 706Z",fill:side},rim);
+  el("path",{d:"M1162 695L1340 698L1361 661",fill:"none",stroke:"#c4914d","stroke-width":1.2},rim);
+  el("path",{d:"M1243 697L1269 697.5L1268 705L1244 704.5Z",fill:finish("chest-lock",["#80501e","#dd9940","#905921"],true),stroke:"#633914","stroke-width":1},rim);
+  const lid = png("chest-lid", chest);
   png("stand", group("stand"));
   const buttons = group("buttons");
   png("book", buttons);
@@ -2362,6 +1786,7 @@ window.RoomMedia=(()=>{
     // Две непрозрачные стороны сменяются только в положении ребром к зрителю.
     inner.style.display = cosine < 0.015 ? "" : "none";
     tray.style.display = p > 0 ? "" : "none";
+    rim.style.display = tray.style.display;
     inner.setAttribute("x", 1157 + 24 * inside);
     inner.setAttribute("y", 663 - 105 * inside);
     inner.setAttribute("width", 209 - 27 * inside);
@@ -2737,7 +2162,7 @@ window.AdventRoomEffects = (() => {
     last = null,
     time = 0,
     angle = 0,
-    recordOn = true,
+    recordOn = false,
     eyesUntil = -1;
   const tweens = new Set();
   // Единственные часы комнаты: скрытый экран не догоняет пропущенное время.
@@ -3004,7 +2429,7 @@ window.AdventRoomEffects = (() => {
   );
   const disc = add(
     "record",
-    "Остановить пластинку",
+    "Включить пластинку",
     [282, 490, 167, 44],
     art.groups.get("record"),
     (button) => {
@@ -3024,7 +2449,7 @@ window.AdventRoomEffects = (() => {
       button.setAttribute("aria-pressed", String(on));
     },
   );
-  disc.setAttribute("aria-pressed", "true");
+  disc.setAttribute("aria-pressed", "false");
   add(
     "chest",
     "Открыть шкатулку",
@@ -4059,7 +3484,7 @@ window.WelcomeSceneConfig = {
     // После ошибки декодирования новый явный повтор получает новый media-элемент.
     if (audio?.error) { audio.pause(); audio = null; }
     if (audio) return audio;
-    audio = new Audio(config.audio.file);
+    audio = new Audio(AdventFiles.get(config.audio.file));
     const voice = audio;
     audio.preload = "auto";
     audio.volume = config.audio.volume;
@@ -7948,10 +7373,10 @@ window.Day01Audio = (() => {
       sounds.set(
         name,
         new Howl({
-          src: [window.AdventPackedAudio?.[config.file] || "assets/audio/day-01/" + config.file + ".wav"],
+          src: [AdventFiles.get("assets/audio/day-01/" + config.file + ".wav")],
           format: ["wav"],
           // В сети короткий эффект декодируется один раз, без новых media-загрузок на каждый голос.
-          html5: location.protocol === "file:",
+          html5: false,
           preload: true,
           volume: config.volume,
           pool: 3,
@@ -8288,7 +7713,7 @@ AdventMedia.registerChannel("day-01", Day01Audio);
   function begin() {
     if (portrait) return;
     // Сохраняем жест запуска звука, даже если пакет трассы ещё в пути.
-    if (context.soundEnabled && location.protocol!=="file:" && window.Howler) {
+    if (context.soundEnabled && window.Howler) {
       Howler.volume();
       if(Howler.ctx?.state==="suspended")Howler.ctx.resume().catch(()=>{});
     }
@@ -9066,8 +8491,6 @@ AdventMedia.registerChannel("day-01", Day01Audio);
   // после декодирования всех предметов и явного нажатия на старт.
   let starting=false;
   async function race(priority){
-    try { await AdventLoad.pack("day1",priority); }
-    catch { /* Если часть пакета недоступна, читаем отдельные WebP и WAV. */ }
     if(AdventState.get().settings.sound)audio.prepare();
     const names=["fir","distance","cabin","finish-gate","deer","deer-left","deer-right","bells","stump","pit","ramp","cat"];
     const finish=compactArt()?(context.services?.state.status().notice?"finish-at-cabin-warning":"finish-at-cabin-compact"):"finish-at-cabin";
@@ -9600,7 +9023,7 @@ window.Day02GlassGrid={"columns":64,"rows":36,"width":1672,"height":941,"images"
         // Тень привязана к точке контакта и исчезает вместе с предметом.
         group.append(el('ellipse',{cx:p.px,cy:p.py+.35,rx:p.width*.34,ry:p.width*.065,fill:'#352519',opacity:.32,filter:`url(#${uid}-shadow)`}));
         const sprite=el('svg',{x,y,width:p.width,height:v.h*scale,viewBox:`${v.x} ${v.y} ${v.w} ${v.h}`,overflow:'hidden'});
-        const image=el('image',{href:prefix+art.atlas,width:art.atlasWidth,height:art.atlasHeight});
+        const image=el('image',{href:AdventFiles.get(art.atlas),width:art.atlasWidth,height:art.atlasHeight});
         // Оранжевый сохраняется даже в тени: прежнее затемнение 0.65–0.98 делало кожуру бурой.
         const illumination=.99+(p.light-.65)*.16;
         const warmVariant=p.variant>=3?1.13:1;
@@ -9638,7 +9061,10 @@ window.Day02GlassGrid={"columns":64,"rows":36,"width":1672,"height":941,"images"
   const isField=()=>mode==='office'||mode==='revealed';
   const setStatus=text=>{document.getElementById('announcer').textContent=text;};
   const timeText=()=>{const s=Math.ceil(remaining/1000);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;};
-  function photo(){return `<picture class="photo-background"><source media="(max-width:1200px),(max-height:680px)" srcset="assets/images/day-02/optimized/cover-compact-960.webp 960w,assets/images/day-02/optimized/cover-compact-1600.webp 1600w,assets/images/day-02/optimized/cover-compact-2560.webp 2560w,assets/images/day-02/optimized/cover-compact-3840.webp 3840w" sizes="calc(100vw - 32px)"><img src="assets/images/day-02/optimized/cover-1600.webp" srcset="assets/images/day-02/optimized/cover-960.webp 960w,assets/images/day-02/optimized/cover-1600.webp 1600w,assets/images/day-02/optimized/cover-2560.webp 2560w,assets/images/day-02/optimized/cover-3840.webp 3840w" sizes="calc(100vw - 48px)" decoding="async" alt=""></picture>`;}
+  function photo(){
+    const image=kind=>AdventFiles.get("assets/images/day-02/optimized/cover"+kind+".webp");
+    return `<picture class="photo-background"><source media="(max-width:1200px),(max-height:680px)" srcset="${image("-compact")}"><img src="${image("")}" alt=""></picture>`;
+  }
   function settleClock(){if(mode==='office'&&timed&&lastTick){const now=performance.now();remaining=Math.max(0,remaining-(now-lastTick));lastTick=now;}}
   function stopClock(){settleClock();if(clock)cancelAnimationFrame(clock);clock=0;lastTick=0;}
   function tick(now){
@@ -9654,9 +9080,7 @@ window.Day02GlassGrid={"columns":64,"rows":36,"width":1672,"height":941,"images"
   let officeFile='',retryAction=null;
   function officeSource(){
     if(innerHeight>innerWidth)return RoomMedia.sceneFile(OfficePortrait.src);
-    const target=(innerWidth-96)*(devicePixelRatio||1);
-    const width=[960,1600,2560,3840].find(w=>w>=target)||3840;
-    return `assets/images/day-02/optimized/office-clean-${width}.webp`;
+    return AdventFiles.get("assets/images/day-02/optimized/office-clean.webp");
   }
   function decode(src){
     if(!decoded.has(src)){
@@ -9670,7 +9094,7 @@ window.Day02GlassGrid={"columns":64,"rows":36,"width":1672,"height":941,"images"
     // Текущая ориентация может измениться ещё во время загрузки.
     do {
       const source=officeSource();
-      const urls=[source,Day02Art.atlas];
+      const urls=[source,AdventFiles.get(Day02Art.atlas)];
       if(!handheld()&&innerWidth>1200&&innerHeight>680)urls.push(extensionSrc());
       await Promise.all(urls.map(decode));
       officeFile=source;
@@ -9680,7 +9104,7 @@ window.Day02GlassGrid={"columns":64,"rows":36,"width":1672,"height":941,"images"
   async function enterField(next){
     const token=++transition;
     retryAction=next;
-    if(!ready||officeFile!==officeSource())render('loading');
+    
     try{await loadAssets()}catch{if(token===transition)render('error');return}
     if(token!==transition||!opened)return;
     retryAction=null;
@@ -9711,12 +9135,12 @@ window.Day02GlassGrid={"columns":64,"rows":36,"width":1672,"height":941,"images"
     for(const id of found)mark(id,false);
     if(mode==='revealed')for(const id of selected)if(!found.has(id))mark(id,true);
     const hud=document.createElement('div');hud.className='hud';
-    hud.innerHTML=`<div class="readout" aria-label="Нашлось ${found.size} из 45"><img src="assets/images/day-02/optimized/mandarin-hud-96.webp" srcset="assets/images/day-02/optimized/mandarin-hud-96.webp 96w,assets/images/day-02/optimized/mandarin-hud-144.webp 144w,assets/images/day-02/optimized/mandarin-hud-192.webp 192w" sizes="48px" alt=""><span id="d2-found" class="ui-number lining">${found.size}</span></div>${mode==='office'?`<div class="readout timer-readout">${timed?'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="11"/><path d="M16 11v7l4 3M12 2h8M16 2v5"/></svg>':''}<span id="d2-time-label" class="${timed?'ui-number lining':'ui-label'}" aria-label="${timed?'Осталось времени':'Режим поиска'}">${timed?timeText():'Без спешки'}</span></div>${button(icon('pause'),'pause','pause')}`:''}`;
+    hud.innerHTML=`<div class="readout" aria-label="Нашлось ${found.size} из 45"><img src="${AdventFiles.get("assets/images/day-02/optimized/mandarin-hud-192.webp")}" alt=""><span id="d2-found" class="ui-number lining">${found.size}</span></div>${mode==='office'?`<div class="readout timer-readout">${timed?'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="11"/><path d="M16 11v7l4 3M12 2h8M16 2v5"/></svg>':''}<span id="d2-time-label" class="${timed?'ui-number lining':'ui-label'}" aria-label="${timed?'Осталось времени':'Режим поиска'}">${timed?timeText():'Без спешки'}</span></div>${button(icon('pause'),'pause','pause')}`:''}`;
     const pause=hud.querySelector('#d2-pause');if(pause){pause.classList.add('pause-control');pause.setAttribute('aria-label','Пауза');}
     frame.querySelector('.window-header').insertBefore(hud,document.getElementById('d2-close'));
     layout();applyZoom();
   }
-  function extensionSrc(){const target=innerWidth*1.5*(devicePixelRatio||1),width=[960,1600,2560,3840].find(w=>w>=target)||3840;return `assets/images/day-02/optimized/office-extension-08-${width}.webp`;}
+  function extensionSrc(){return AdventFiles.get("assets/images/day-02/optimized/office-extension-08.webp");}
   function render(next,{restore=false}={}){
     stopClock();closedScreen=null;mode=next==='fit-timeout'?'timeout':next==='gift'?'cover':next;
     root.scrollTop=0;
@@ -9960,7 +9384,7 @@ window.Day02GlassGrid={"columns":64,"rows":36,"width":1672,"height":941,"images"
     let target=screen==='fit-timeout'?'timeout':screen==='gift'?'cover':screen;
     if(['office','pause','success','timeout','revealed','summary','confirm'].includes(target)){
       if(['office','revealed'].includes(target)){
-        if(!ready||officeFile!==officeSource())render('loading');
+        
         try{await loadAssets();}catch{if(token===transition){retryAction=()=>preview(target);render('error')}return;}
       }
       if(token!==transition)return;
@@ -10161,14 +9585,12 @@ window.Day03GalleryData={
         new Promise((resolve, reject) => {
           const image = new Image();
           image.decoding = "async";
-          image.onload = () => resolve(image);
+          image.onload = () => image.decode().then(()=>resolve(image),image.onerror);
           image.onerror = () => {
             cache.delete(index);
             reject(Error("image"));
           };
-          const original=items()[index].file,src=RoomMedia.sceneFile(original);
-          const failed=image.onerror;
-          if(src!==original)image.onerror=()=>{image.onerror=failed;image.src=original};
+          const src=RoomMedia.sceneFile(items()[index].file);
           image.src=src;
         }),
       );
@@ -10239,7 +9661,9 @@ window.Day03GalleryData={
         layers[visibleLayer].setAttribute("aria-hidden", "true");
       visibleLayer = next;
       activeIndex = target;
-      if(!RoomMedia.modest()&&!document.hidden&&target+1<items().length)load(target+1).catch(()=>{});
+      const neighbours=[(target+1)%items().length,(target+items().length-1)%items().length];
+      for(const k of cache.keys())if(k!==target&&!neighbours.includes(k))cache.delete(k);
+      if(!RoomMedia.modest()&&!document.hidden)for(const k of neighbours)load(k).catch(()=>{});
       frame.dataset.state = "ready";
       frame.setAttribute("aria-busy", "false");
       root.querySelector(".day03-gallery-message").hidden = true;
@@ -10472,6 +9896,7 @@ window.Day03GalleryData={
       revision++;
     },
     close() {
+      cache.clear();
       lifetime++;
       downloadBusy = false;
       revision++;
@@ -10515,7 +9940,9 @@ window.Day05GalleryData = {
     {
       "id": "SF05",
       "title": "Классическая",
-      "image": "assets/images/day-05/SF05-blue.svg",      "filename": "01-klassicheskaya.pdf",
+      "image": "assets/images/day-05/SF05-blue.svg",
+      "pdf": "assets/downloads/day-05/01-klassicheskaya.pdf",
+      "filename": "01-klassicheskaya.pdf",
       "sha256": "4bb971459565cd17fba0bcfec9a66db471eaf8fa90935f71d1a2dc169bab5fdf",
       "bytes": 108297,
       "status": "ready"
@@ -10523,7 +9950,9 @@ window.Day05GalleryData = {
     {
       "id": "SF04",
       "title": "Звёздная",
-      "image": "assets/images/day-05/SF04-blue.svg",      "filename": "02-zvezdnaya.pdf",
+      "image": "assets/images/day-05/SF04-blue.svg",
+      "pdf": "assets/downloads/day-05/02-zvezdnaya.pdf",
+      "filename": "02-zvezdnaya.pdf",
       "sha256": "46010b7abd188a8778fd04aabfda3064c0632f9f2e50c03aafd891e6d507d743",
       "bytes": 83646,
       "status": "ready"
@@ -10531,7 +9960,9 @@ window.Day05GalleryData = {
     {
       "id": "SF03",
       "title": "Острые лучи",
-      "image": "assets/images/day-05/SF03-blue.svg",      "filename": "03-ostrye-luchi.pdf",
+      "image": "assets/images/day-05/SF03-blue.svg",
+      "pdf": "assets/downloads/day-05/03-ostrye-luchi.pdf",
+      "filename": "03-ostrye-luchi.pdf",
       "sha256": "cbc41358b2e9efd96cd53ed6d4d7ad04326ecf6a9437a231b2fc7dc096e3f2f6",
       "bytes": 92507,
       "status": "ready"
@@ -10539,7 +9970,9 @@ window.Day05GalleryData = {
     {
       "id": "SF02",
       "title": "Лотос",
-      "image": "assets/images/day-05/SF02-blue.svg",      "filename": "04-lotos.pdf",
+      "image": "assets/images/day-05/SF02-blue.svg",
+      "pdf": "assets/downloads/day-05/04-lotos.pdf",
+      "filename": "04-lotos.pdf",
       "sha256": "347e72de3cbb80f9f48fd7965e5676fde8de6104edeaaf03104dc160f34ef62c",
       "bytes": 97083,
       "status": "ready"
@@ -10547,14 +9980,18 @@ window.Day05GalleryData = {
     {
       "id": "SF01",
       "title": "Сердечки",
-      "image": "assets/images/day-05/SF01-blue.svg",      "filename": "05-serdechki.pdf",
+      "image": "assets/images/day-05/SF01-blue.svg",
+      "pdf": "assets/downloads/day-05/05-serdechki.pdf",
+      "filename": "05-serdechki.pdf",
       "sha256": "f9832b440ca2d57119279f99534d2e04630e29590c792af0689ec3f5f51181fc",
       "bytes": 93543,
       "status": "ready"
     }
   ],
   "bundle": {
-    "filename": "vse-trafarety-snezhinok-A4.pdf",    "sha256": "ac5188ed4a145414da164c95306366e4af7682d48282d415d7d235e50ddcfd11",
+    "filename": "vse-trafarety-snezhinok-A4.pdf",
+    "pdf": "assets/downloads/day-05/vse-trafarety-snezhinok-A4.pdf",
+    "sha256": "ac5188ed4a145414da164c95306366e4af7682d48282d415d7d235e50ddcfd11",
     "bytes": 471902,
     "status": "ready"
   }
@@ -10713,12 +10150,12 @@ window.Day05GalleryData = {
       cache.set(index, new Promise((resolve, reject) => {
         const image = new Image();
         image.decoding = "async";
-        image.onload = () => resolve(image);
+        image.onload = () => image.decode().then(()=>resolve(image),image.onerror);
         image.onerror = () => {
           cache.delete(index);
           reject(new Error("snowflake-image"));
         };
-        image.src = items()[index].image;
+        image.src = AdventFiles.get(items()[index].image);
       }));
     }
     return cache.get(index);
@@ -10735,7 +10172,7 @@ window.Day05GalleryData = {
       const prepared = await load(target);
       if (!root || paused || token !== revision) return;
       current = target;
-      if(!RoomMedia.modest()&&!document.hidden&&target+1<items().length)load(target+1).catch(()=>{});
+      for(let k=0;k<items().length;k++)if(k!==target)load(k).catch(()=>{});
       const image = root.querySelector(".day05-flake");
       image.src = prepared.src;
       displayed = target;
@@ -11012,7 +10449,7 @@ window.Day04Artwork = {
   },
   "T05": {
     "path": "assets/images/day-04/full-13/02-colombia.webp",
-    "alt": "Человек с дорожным чемоданом на праздничной улице."
+    "alt": "На праздничной улице женщина идёт с чемоданом мимо флага Колумбии."
   },
   "quiz-06-01": {
     "path": "assets/images/day-04/full-13/03-spain.webp",
@@ -11046,6 +10483,21 @@ window.Day04Artwork = {
     "path": "assets/images/day-04/full-13/10-christmas-tree-v3.webp",
     "alt": "Ёлка с яблоками, орехами и конфетами в старинной гостиной; рядом дети."
   }
+};
+
+// Координаты важных деталей в общей сетке 600 × 225. Текст может
+// перекрывать фон, но не эту область. Привязка к ID сохраняется при перемешивании.
+window.Day04Focus = {
+  T03: [94, 36, 343, 213],               // Ковш, ведро, окно и каменка с огнём
+  T05: [77, 42, 219, 220],               // Человек в полный рост, флаг и чемодан
+  "quiz-06-01": [75, 4, 336, 206],       // Девушка, виноград, часы и флаг
+  "d4-vasilopita": [59, 57, 312, 215],   // Разрез пирога и монета
+  F02: [43, 38, 312, 214],               // Витрина, подарки и прохожие
+  F04: [24, 20, 266, 215],               // Кот и корзина с одеждой
+  "d4-old-new-year": [106, 37, 339, 217],// Стол, окно и календарь
+  "d4-tio-log": [111, 7, 367, 215],      // Лицо полена, блюдце и ребёнок
+  "d4-krampus-guardian": [81, 2, 201, 223],
+  "d4-plunder-tree": [37, 17, 232, 219]  // Оба ребёнка и украшенная ёлка
 };
 
 // Отдельный абстрактный фон результатов; исходный кот остаётся только в своём вопросе.
@@ -11518,6 +10970,43 @@ window.Day04Layout = function createDay04Layout(nodes) {
         if(nodes.panel.offsetWidth<=prior)break;
       }
     }
+    frameIllustration();
+  }
+
+  // В альбомном окне полезная часть слева от текста, в портретном — над ним.
+  // Размер плашки измеряется заново и после ответа, и после поворота.
+  function frameIllustration(){
+    const {image,scene,panel,statement}=nodes;
+    if(statement.hidden){
+      scene.style.removeProperty("max-height");scene.style.removeProperty("min-height");
+      scene.style.removeProperty("--art-ground");image.removeAttribute("style");delete scene.dataset.focus;
+      return;
+    }
+    const id=current().id, [l,t,r,b]=Day04Focus[id];
+    const portrait=getComputedStyle(panel).position==="relative";
+    const w=scene.clientWidth;
+    if(!w||!panel.offsetHeight)return;
+    const occupied=portrait?panel.offsetHeight+8:0;
+    const minimum=innerHeight<=600&&!nodes.feedback.hidden?104:Math.min(136,Math.round(w*.45));
+    scene.style.minHeight=portrait?(occupied+minimum)+"px":"";
+    scene.style.maxHeight=portrait?(occupied+Math.floor((w-8)*225/(r-l)))+"px":"";
+    const box=scene.getBoundingClientRect(),text=panel.getBoundingClientRect();
+    const freeW=portrait?w:Math.max(1,text.left-box.left-8);
+    const freeH=portrait?Math.max(1,text.top-box.top):scene.clientHeight;
+    const k=Math.min(Math.max(w/600,freeH/225),Math.max(1,freeW-8)/(r-l),Math.max(1,freeH-6)/(b-t));
+    const fitAxis=(origin,size,limit)=>Math.min(0,Math.max(limit-size,origin));
+    const x=fitAxis((freeW-k*(l+r))/2,600*k,freeW);
+    const y=fitAxis((freeH-k*(t+b))/2,225*k,freeH);
+    const dir=portrait?"bottom":"right";
+    const end=portrait?225*k+y:600*k+x;
+    const fade=end<(portrait?scene.clientHeight:w)-1;
+    const feather=portrait?8:Math.round(Math.min(112,Math.max(8,600*k-r*k-8)));
+    const blend=fade?"linear-gradient(to "+dir+",black calc(100% - "+feather+"px),transparent)":"none";
+    Object.assign(image.style,{width:600*k+"px",height:225*k+"px",left:x+"px",top:y+"px",
+      maskImage:blend,webkitMaskImage:blend});
+    scene.dataset.focus=id;
+    scene.style.setProperty("--art-ground",'url("'+RoomMedia.sceneFile(Day04Artwork[id].path)+'")');
+    presentation.focus={id,x,y,k,freeW,freeH,portrait};
   }
 
   function scheduleFit() {
@@ -11554,12 +11043,12 @@ window.Day04Layout = function createDay04Layout(nodes) {
     nodes.image.alt = art.alt;
     nodes.imageError.hidden = true;
     nodes.scene.setAttribute("aria-busy", "true");
-    const original = new URL(art.path, document.baseURI).href;
-    let source = new URL(RoomMedia.sceneFile(art.path), document.baseURI).href;
+    const source = RoomMedia.sceneFile(art.path);
     const loader = new Image();
     pendingImage = loader;
     loader.decoding = "async";
-    loader.onload = () => {
+    loader.onload = async () => {
+      try { await loader.decode(); } catch { if(nodes && revision===imageRevision)imageError();return; }
       if (!nodes || nodes.viewport !== viewport || revision !== imageRevision) return;
       pendingImage = null;
       nodes.image.src = source;
@@ -11576,7 +11065,6 @@ window.Day04Layout = function createDay04Layout(nodes) {
     };
     loader.onerror = () => {
       if (nodes && nodes.viewport === viewport && revision === imageRevision) {
-        if (source !== original) { source = original; loader.src = source; return; }
         pendingImage = null;
         imageError();
       }
@@ -11687,6 +11175,8 @@ window.Day04Layout = function createDay04Layout(nodes) {
     }, { signal });
     observer = new ResizeObserver(scheduleFit);
     observer.observe(app);
+    observer.observe(nodes.scene);
+    observer.observe(nodes.panel);
     unsubscribe = value.services.state.subscribe(scheduleFit);
     render();
   }
@@ -12695,7 +12185,7 @@ window.Day09CoverLayout = (() => {
       src =
         key === "phone"
           ? RoomMedia.sceneFile("assets/images/day-09/cover-phone.jpg")
-          : "assets/images/day-09/cover.jpg";
+          : AdventFiles.get("assets/images/day-09/cover.jpg");
     if (image.getAttribute("src") !== src) image.src = src;
     root.dataset.art = key;
     const sceneWidth = image.getBoundingClientRect().width;
@@ -12703,7 +12193,7 @@ window.Day09CoverLayout = (() => {
     root.dataset.extended = String(!mobile && frame.width > sceneWidth + 1);
     const wall = root.querySelector(".scene-extension image");
     if (root.dataset.extended === "true")
-      wall.setAttribute("href", "assets/images/day-09/cover.jpg");
+      wall.setAttribute("href", AdventFiles.get("assets/images/day-09/cover.jpg"));
     else wall.removeAttribute("href");
     const close = root.querySelector("#close-preview"),
       clear = close.getBoundingClientRect().width + 16;
@@ -13128,7 +12618,7 @@ window.Day09CoverLayout = (() => {
     state = context.services.attempt.save(state);
   }
   function stopAudio() {
-    cancelClip();
+
     $("#day09").dataset.playing = "false";
     serial++;
     audio.pause();
@@ -13234,32 +12724,11 @@ window.Day09CoverLayout = (() => {
   }
   // Единственный плеер: явный запуск, пауза и повтор после ошибки.
   // Текущий фрагмент читается целиком один раз. До явного нажатия плеер молчит.
-  let clip = null;
-  function cancelClip(){
-    clip?.controller.abort();
-    clip = null;
-  }
-  function prepareClip(){
-    const file=current()[state.modes[state.index]||"hard"];
-    if (clip?.file===file)return clip;
-    cancelClip();
-    const controller=new AbortController();
-    const entry=clip={file,controller,url:location.protocol==="file:"?new URL(file,location.href).href:null};
-    if(entry.url)return entry;
-    const timer=setTimeout(()=>controller.abort(),30000);
-    entry.request=AdventLoad.audioURL(file,controller.signal).then(src=>entry.url=src)
-      .catch(()=>{if(clip===entry)clip=null;return null})
-      .finally(()=>clearTimeout(timer));
-    return entry;
-  }
   async function play() {
     if(paused()||state.results[state.index])return;
     const request=++serial;
-    const entry=prepareClip();
-    if(!entry.url)setStatus("Загружаем фрагмент…");
-    const src=entry.url || await entry.request;
-    if(request!==serial||paused()||state.results[state.index])return;
-    if(!src){setStatus("Не удалось воспроизвести фрагмент. Попробуйте ещё раз");return}
+    const file=current()[state.modes[state.index]||"hard"];
+    const src=RoomSound.local ? file : AdventFiles.get(file);
     if (!audio.paused && !audio.error && audio.src === src) {
       $("#day09").dataset.playing = "false";
       audio.pause();
@@ -13273,7 +12742,7 @@ window.Day09CoverLayout = (() => {
     }
     if (audio.ended) audio.currentTime = 0;
     const token = request;
-    setStatus("Загружаем фрагмент…");
+    setStatus("");
     try {
       await audio.play();
       // Завершение старого play не должно останавливать новый фрагмент.
@@ -13407,7 +12876,7 @@ window.Day09CoverLayout = (() => {
     $("#system-message").hidden = true;
     if (state.view === "question") {
       $(".vinyl-art").fetchPriority = "high";
-      if(!state.results[state.index]&&!RoomMedia.modest()&&!document.hidden)prepareClip();
+
       $("#current-question").textContent = String(state.index + 1);
       $("#question-hud").setAttribute(
         "aria-label",
@@ -13820,7 +13289,7 @@ window.Day07Download = (() => {
   let position=0,view=null;
   function loadArt(image,original){
     const src=RoomMedia.sceneFile(original);
-    if(src!==original)image.addEventListener("error",()=>{image.src=original},{once:true});
+
     image.src=src;
   }
   function create(value) {
@@ -15615,7 +15084,7 @@ window.AdventDay06Store = (() => {
   function choose(record,cssWidth){
     const target=Math.ceil(cssWidth*Math.min(devicePixelRatio||1,3));
     const pick=kind=>record.variants[kind].find(v=>v.width>=target)||record.variants[kind].at(-1);
-    return{hard:pick('hard').src,easy:pick('easy').src,width:pick('hard').width};
+    return{hard:AdventFiles.get(pick('hard').src),easy:AdventFiles.get(pick('easy').src),width:pick('hard').width};
   }
   function load(src){
     if(cache.has(src))return cache.get(src).promise;
@@ -15902,7 +15371,7 @@ window.Day06Layout = (() => {
       const compact = mobile || innerWidth <= 1400;
       const source = compact
         ? RoomMedia.sceneFile("assets/images/day-06/cover-phone.jpg")
-        : "assets/images/day-06/cover.jpg";
+        : AdventFiles.get("assets/images/day-06/cover.jpg");
       if ($(".cover-art").getAttribute("src") !== source)
         $(".cover-art").src = source;
       $(".cover-picture source").srcset = source;
@@ -16249,8 +15718,7 @@ window.Day06Layout = (() => {
     images.pin(pair);
     const available = images.isReady(pair.hard) && images.isReady(pair.easy);
     imageReady = available;
-    $("#image-status").textContent = "Загружаем кадр…";
-    $("#image-status").hidden = available;
+    $("#image-status").hidden = true;
     $("#film-image").hidden = !available;
     if (available) picture(Boolean(state.hints[state.index] || result()));
     syncHint();
@@ -16285,8 +15753,7 @@ window.Day06Layout = (() => {
     if (paused() || !imageReady || hintPending || result() || state.hints[state.index]) return;
     const token = ++serial;
     hintPending = true; clearError(); syncHint();
-    $("#image-status").hidden = images.isReady(pair.easy);
-    $("#image-status").textContent = "Загружаем подсказку…";
+    $("#image-status").hidden = true;
     try {
       await images.load(pair.easy);
       if (!root || token !== serial || paused()) return;
@@ -16467,13 +15934,13 @@ window.Day10Config = {
   maxPixels: 24 * 1000 * 1000,
   maxZoom: 3,
   photoTypes: ["image/jpeg", "image/png", "image/webp"],
-  image: "js/data/day-10-newyear-data.js",
+  image: "assets/images/day-10/new-year-v3.webp",
   templates: {
-    newyear: "js/data/day-10-newyear-data.js",
-    sea: "js/data/day-10-sea-data.js",
-    nature: "js/data/day-10-nature-data.js",
+    newyear: "assets/images/day-10/new-year-v3.webp",
+    sea: "assets/images/day-10/sea-v2.webp",
+    nature: "assets/images/day-10/nature.webp",
   },
-  demoPhoto: "js/data/day-10-demo-data.js",
+  demoPhoto: "assets/references/demo-portrait.webp",
   initial: {
     top: "Отдыхаю",
     bottom: "",
@@ -16660,6 +16127,7 @@ window.Day10Services = {
   const resources = new Map();
   // Локальные JS-данные предотвращают tainted canvas при обычномfile://.
   function loadLocalImage(key) {
+    if(config.templates[key])return Promise.resolve(AdventFiles.get(config.templates[key]));
     if (!resources.has(key))
       resources.set(
         key,
@@ -16868,14 +16336,7 @@ window.Day10Services = {
         fontNeeded() && state.fontStatus === "error" ? copy.fontError : "",
         state.previewError ? copy.previewError : "",
       ].filter(Boolean);
-      const preparing =
-        state.initializing || (fontNeeded() && state.fontStatus === "loading")
-          ? copy.initial
-          : state.loadingSource
-            ? state.loadingSource === "photo"
-              ? copy.openingPhoto
-              : copy.openingImage
-            : "";
+      const preparing = state.loadingSource === "photo" ? copy.openingPhoto : "";
       state.error = [...errors, preparing || text].filter(Boolean).join(" ");
       const nextKind = errors.length ? "error" : preparing ? "info" : kind;
       const changedControl = syncControls();
@@ -19280,7 +18741,7 @@ window.Day08UI = {
       display();
       return;
     }
-    ui.art("art-loading");
+    ui.clearArt();
     imageController = new AbortController();
     AdventDay08Images.load(file, {
       signal: imageController.signal,
@@ -19827,7 +19288,7 @@ window.FlowerDemoData = {
       host.dataset.phase=s.phase;host.dataset.done=String(s.done);lastState=s;
       const cost=performance.now()-start;renderCostTotal+=cost;renderCostMax=Math.max(cost,renderCostMax);frames++;
     }
-    function visible(){return !destroyed&&host.isConnected&&!panel.hidden&&!panel.closest('[hidden]')&&!document.hidden&&!app?.inert&&innerWidth>=innerHeight;}
+    function visible(){return !destroyed&&host.isConnected&&!panel.hidden&&!panel.closest('[hidden]')&&!document.hidden&&!app?.inert;}
     function stop(){if(raf!==null)cancelAnimationFrame(raf);raf=null;lastStamp=null;}
     function tick(stamp){
       raf=null;if(!visible()||manual||reduced)return;
@@ -20116,7 +19577,7 @@ window.FlowerDemoData = {
       if(!file || warmed.has(file))continue;
       const img=new Image();
       img.decoding="async";img.onerror=()=>warmed.delete(file);
-      img.src=file;warmed.set(file,img);
+      img.src=AdventFiles.get(file);warmed.set(file,img);
     }
   }
   async function openDay(day, button, fromRoom = true) {
@@ -20208,11 +19669,9 @@ window.FlowerDemoData = {
     const button = $("enter");
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
-    const load = type => parent.postMessage({channel:"advent-viewport-v125",type},"*");
-    const delay=setTimeout(()=>load("enter-room"),160);
     try { await AdventRoomArt.prepare(); }
     catch {
-      clearTimeout(delay);load("room-failed");
+      
       button.disabled = false;
       button.removeAttribute("aria-busy");
       button.textContent = "Попробовать ещё раз";
@@ -20221,7 +19680,7 @@ window.FlowerDemoData = {
     }
     button.disabled = false;
     button.removeAttribute("aria-busy");
-    clearTimeout(delay);load("room-ready");
+    
     button.innerHTML = welcomeEnterMarkup;
     button.removeAttribute("aria-label");
     AdventState.enter();
@@ -20348,12 +19807,8 @@ window.FlowerDemoData = {
     }),
     close,
   };
-  // Приветствие не ждёт сцену; прямой вход в комнату показывает её только целиком готовой.
-  window.AdventInitialReady = route.type !== "welcome" ? AdventRoomArt.prepare() : Promise.resolve();
-  window.AdventInitialReady.then(() => AdventMedia.allowMusic()).catch(() => {});
-  const cacheReady = () => parent.postMessage({channel: "advent-viewport-v125", type: "cache-ready"}, "*");
-  if (route.type === "welcome") setTimeout(() => AdventRoomArt.prepare(0).then(cacheReady).catch(() => {}), 300);
-  else window.AdventInitialReady.then(cacheReady).catch(() => {});
+  // Показать курс только после декодирования входной сцены и старта игры.
+  window.AdventInitialReady = Promise.all([AdventRoomArt.prepare(),ReindeerGame.preload(2)]).then(()=>AdventMedia.allowMusic());
   // Первый жест по окошку начинает подготовку дня1 до второго нажатия на подарок.
   for (const type of ["pointerdown", "keydown"])
     $("room-controls").addEventListener(type, event => {

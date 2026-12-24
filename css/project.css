@@ -399,11 +399,11 @@ button {
 #day-street {
   position: fixed;
   inset: 0;
-  background: #24313a url("../assets/images/day-background.webp") center/cover
+  background: #24313a var(--local-day-background) center/cover
     no-repeat;
 }
 @media (max-width:1200px),(max-height:680px) {
-  #day-street {background-image:url("../assets/displays/small/v144/images/day-background.webp")}
+  #day-street {background-image:var(--local-day-background)}
 }
 /* Общий слой снега: не перекрывает управление и содержимое */
 #snow {
@@ -1743,7 +1743,7 @@ html[data-profile="mobile"] #tag-art {
   width: 100%;
   overflow: hidden;
   border-radius: 16px;
-  background: url("../assets/images/day-01/track-clean.webp") center / auto 100%
+  background: var(--local-track-clean) center / auto 100%
     no-repeat;
   outline: none;
 }
@@ -2943,11 +2943,11 @@ html[data-profile="mobile"] #tag-art {
   min-width: 0;
   min-height: 0;
   border-radius: var(--radius-container);
-  background: url("../assets/images/day-05/snowflakes-background.webp") center / cover no-repeat;
+  background: var(--local-snowflakes-background) center / cover no-repeat;
 }
 @media (max-width:1200px) and (max-height:1200px), (max-height:560px) {
   .day05-gallery .day05-illustration {
-    background-image: url("../assets/displays/small/images/day-05/snowflakes-background.webp");
+    background-image: var(--local-snowflakes-background);
   }
 }
 .day05-gallery .day05-flake-area { position: absolute; inset: 24px 128px 124px; }
@@ -3618,7 +3618,7 @@ html[data-profile="mobile"] #tag-art {
   min-width: 0;
   min-height: 0;
   padding: 24px;
-  background: url("../assets/images/day-09/music-paper.jpg") center / cover
+  background: var(--local-music-paper) center / cover
     no-repeat;
   border-radius: var(--radius-container);
 }
@@ -3760,7 +3760,7 @@ html[data-profile="mobile"] #tag-art {
   }
 }
 @media (max-width:1200px),(max-height:680px) {
-  #day09 .question-stage {background-image:url("../assets/displays/small/v144/images/day-09/music-paper.webp")}
+  #day09 .question-stage {background-image:var(--local-music-paper)}
 }
 @media (max-width: 1100px) and (min-height: 551px) {
   #day09:not([data-view="question"]) .preview-content {
@@ -3783,7 +3783,7 @@ html[data-profile="mobile"] #tag-art {
   }
   #day09 .question-stage {
     padding: 8px 16px;
-    background-image: url("../assets/displays/small/v144/images/day-09/music-paper-phone.webp");
+    background-image: var(--local-music-paper-phone);
   }
   #day09 .question-columns {
     grid-template-columns: 144px minmax(0, 1fr);
@@ -4087,7 +4087,7 @@ html[data-profile="mobile"] #tag-art {
 
 #day-window[data-activity="day-07"][data-variant='1'] .recipe-content { align-items:start; }
 
-#day-window[data-activity="day-07"][data-variant='1'] .method-backdrop { position:relative;border-radius:var(--radius-container);overflow:hidden;background:var(--paper) url('../assets/images/day-07/paper-light.webp') center/cover; }
+#day-window[data-activity="day-07"][data-variant='1'] .method-backdrop { position:relative;border-radius:var(--radius-container);overflow:hidden;background:var(--paper) var(--local-paper-light) center/cover; }
 
 #day-window[data-activity="day-07"][data-variant='1'] .method { position:relative;z-index:1;padding:24px; }
 /* В тесном десктопе сокращается размер графики; шрифты и действие остаются22/32. */
@@ -4702,7 +4702,7 @@ html[data-profile="mobile"] #tag-art {
   position: absolute;
   inset: 0;
   border-radius: 16px;
-  background: url("../assets/images/day-06/paper.jpg") center/cover no-repeat;
+  background: var(--local-paper) center/cover no-repeat;
   opacity: 0.65;
   pointer-events: none;
 }
@@ -5091,7 +5091,7 @@ html[data-profile="mobile"] #tag-art {
 }
 
 @media (max-width:1200px),(max-height:680px) {
-  #day06 .paper-picture {background-image:url("../assets/displays/small/v144/images/day-06/paper.webp")}
+  #day06 .paper-picture {background-image:var(--local-paper)}
 }
 
 /* css/form-controls.css */
@@ -5212,13 +5212,7 @@ html[data-profile="mobile"] #tag-art {
 
 /* css/day-10.css */
 /* Компоновка дня10. Общие шрифты, состояния и цвета наследуются из base.css. */
-@font-face {
-  font-family: Montserrat;
-  src: url("../assets/fonts/Montserrat-Variable.woff") format("woff"),
-       url("../assets/fonts/Montserrat-Variable.ttf") format("truetype");
-  font-weight: 100 900;
-  font-display: block;
-}
+
 #day-window[data-activity="day-10"] {
   padding: 24px;
 }
@@ -5381,13 +5375,13 @@ html[data-profile="mobile"] #tag-art {
   pointer-events: none;
 }
 #day-10 .d10-source[data-theme="newyear"]::before {
-  background-image: url("../assets/images/day-10/pattern-newyear.svg");
+  background-image: var(--local-pattern-newyear);
 }
 #day-10 .d10-source[data-theme="sea"]::before {
-  background-image: url("../assets/images/day-10/pattern-sea.svg");
+  background-image: var(--local-pattern-sea);
 }
 #day-10 .d10-source[data-theme="nature"]::before {
-  background-image: url("../assets/images/day-10/pattern-nature.svg");
+  background-image: var(--local-pattern-nature);
 }
 #day-10 .d10-source img {
   width: 40px;

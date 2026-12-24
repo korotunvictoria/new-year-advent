@@ -304,3 +304,16 @@
   #app #day-window #day-04[data-mode="question"] #d4-feedback {grid-template-columns:minmax(0,1fr) min-content}
   #app #day-window #day-04[data-mode="question"] #d4-next {width:min-content;max-width:none;white-space:normal}
 }
+/* У иллюстраций справа есть свободная фактура. Продолжаем её под
+   текстом, чтобы кадр с действующими лицами не приходилось растягивать. */
+#app #day-window #day-04 #d4-scene[data-focus] {
+  isolation:isolate; overflow:hidden; margin-block:auto;
+}
+#d4-scene[data-focus]::before {
+  content:""; position:absolute; inset:-8px; pointer-events:none;
+  background:var(--art-ground) right center/340% 100% no-repeat; filter:blur(5px);
+}
+#app #day-window #day-04 #d4-scene[data-focus] #d4-image {
+  position:absolute; max-height:none;max-width:none;right:auto;bottom:auto;
+  border-radius:0;object-fit:contain;object-position:center;
+}
