@@ -1,5 +1,5 @@
 "use strict";
-const version="web-e2d026c5f8e8",files=["index.html","desktop.html","css/base.css?v=web-e2d026c5f8e8","css/viewport.css?v=web-e2d026c5f8e8","css/phone.css?v=web-e2d026c5f8e8","css/adaptive.css?v=web-e2d026c5f8e8","css/project.css?v=web-e2d026c5f8e8","js/project.js?v=web-e2d026c5f8e8","js/portrait-room.js?v=web-e2d026c5f8e8","js/vendor/fflate.js","js/scorm-codec.js","js/scorm.js?v=web-e2d026c5f8e8","js/viewport-host.js?v=web-e2d026c5f8e8","js/cache-client.js?v=web-e2d026c5f8e8","js/launch.js?v=web-e2d026c5f8e8","js/sets.js?v=web-e2d026c5f8e8","assets/layers/snow-globe.webp"];
+const version="web-151b32ad56d1",files=["index.html","desktop.html","css/base.css?v=web-151b32ad56d1","css/viewport.css?v=web-151b32ad56d1","css/phone.css?v=web-151b32ad56d1","css/adaptive.css?v=web-151b32ad56d1","css/project.css?v=web-151b32ad56d1","js/project.js?v=web-151b32ad56d1","js/portrait-room.js?v=web-151b32ad56d1","js/vendor/fflate.js","js/scorm-codec.js","js/scorm.js?v=web-151b32ad56d1","js/viewport-host.js?v=web-151b32ad56d1","js/cache-client.js?v=web-151b32ad56d1","js/launch.js?v=web-151b32ad56d1","js/sets.js?v=web-151b32ad56d1","assets/layers/snow-globe.webp"];
 const base=new URL("./",self.location.href);
 const prefix="advent-"+base.pathname.replace(/[^a-z0-9]/gi,"-")+"-";
 const name=prefix+version;

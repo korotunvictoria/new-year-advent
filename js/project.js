@@ -1426,10 +1426,39 @@ window.RoomMedia=(()=>{
   for (const [cx,cy,circuit] of bulbs)
     el("circle", {cx,cy,r:1.45,fill:"#fff4ce"}, groups.get("lights-" + circuit));
   const giftboxes = group("giftboxes");
-  const ribbonEdge=el("clipPath",{id:"present-ribbon"},defs);
-  el("path",{d:"M1165 520H1234L1243 515H1255L1264 520H1302L1308 518H1321L1328 520H1381V751H1165Z"},ribbonEdge);
-  png("giftbox-light", giftboxes).setAttribute("clip-path","url(#present-ribbon)");
-  png("giftbox-dark", giftboxes);
+    // У исходных слоёв общий участок рисунка. Разделяем его по ребру коробки,
+    // не полагаясь на то, что внизу шкатулка закроет стык.
+    function paper(id, outline, source, transform) {
+      const edge = el("clipPath", {id}, defs);
+      el("path", {d:outline}, edge);
+      const panel = el("g", {"clip-path":"url(#"+id+")"}, giftboxes);
+      if (transform) el("use", {href:"#"+source, transform}, panel);
+      else png(source, panel).id=source+"-paper";
+    }
+    paper("present-ribbon",
+      "M1165 520H1234L1243 515H1255L1264 520H1302L1308 518H1321L1328 520H1381V600L1330 614V650H1165Z",
+      "giftbox-light");
+    // Продолжаем лицевую грань до пола. За сгибом бумаги нет второй крышки.
+    paper("present-floral","M1187.7 649H1331V735L1187.7 738Z","giftbox-light-paper",
+      "translate(0 649.5) scale(1 -1.5) translate(0 -649.5)");
+    paper("present-corner","M1328 613L1356 601L1357 620H1328Z","giftbox-light-paper","translate(0 0)");
+    paper("present-green","M1325 565H1481V754H1434V676H1373V622H1325Z","giftbox-dark");
+    // Непрерывная обёртка с одинаковым масштабом снежинок по обе стороны ленты.
+    const green = "giftbox-dark-paper";
+    paper("present-print-left","M1329.8 614L1374 618V667H1329.8Z",green,"translate(-60 -9)");
+    paper("present-print-left-lower","M1329.8 666H1374V717H1329.8Z",green,
+      "translate(-60 1342) scale(1 -1)");
+    paper("present-print-foot","M1329.8 716H1374V737L1329.8 735Z",green,"translate(-60 91)");
+    paper("present-print-front","M1372 675H1434.5V726H1372Z",green,"translate(0 1351) scale(1 -1)");
+    paper("present-print-bottom","M1372 725H1434.5V742L1372 737Z",green,"translate(0 100)");
+    const fold = el("linearGradient",{id:"present-fold"},defs);
+    for(const [offset,a] of [[0,.55],[.16,.14],[.77,.02],[1,.27]])
+      el("stop",{offset,"stop-color":"#201608","stop-opacity":a},fold);
+    el("path",{d:"M1329.8 614L1374 618V737L1329.8 735Z",fill:"url(#present-fold)"},giftboxes);
+    const shade = el("linearGradient",{id:"present-shading",x1:0,y1:0,x2:0,y2:1},defs);
+    for(const [offset,a] of [[0,0],[.62,.18],[1,.46]])
+      el("stop",{offset,"stop-color":"#201608","stop-opacity":a},shade);
+    el("path",{d:"M1330 621L1434 625V742L1330 735Z",fill:"url(#present-shading)"},giftboxes);
   // Домик рисуется ПЕРЕД рамой окна, собственным цельным силуэтом.
   const houseShadow = el(
     "filter",
@@ -3745,7 +3774,7 @@ window.WelcomeSceneConfig = {
     if (!collected.length) {
       const empty = text("div", "empty", ""),
         image = document.createElement("img");
-      image.src = RoomAssets.book.file;
+      image.src = AdventFiles.get(RoomAssets.book.file);
       image.alt = "";
       const copy = text("div", "empty-copy", "");
       copy.append(
@@ -19337,7 +19366,8 @@ window.FlowerDemoData = {
 ;
 /* js/app.js */
 "use strict";
-(() => {
+// Восстанавливаем экран и включаем его анимацию только при готовности всего курса.
+window.AdventStart = () => {
   const $ = (id) => document.getElementById(id),
     systemMotion = matchMedia("(prefers-reduced-motion: reduce)"),
     query = new URLSearchParams(location.search);
@@ -19807,8 +19837,6 @@ window.FlowerDemoData = {
     }),
     close,
   };
-  // Показать курс только после декодирования входной сцены и старта игры.
-  window.AdventInitialReady = Promise.all([AdventRoomArt.prepare(),ReindeerGame.preload(2)]).then(()=>AdventMedia.allowMusic());
   // Первый жест по окошку начинает подготовку дня1 до второго нажатия на подарок.
   for (const type of ["pointerdown", "keydown"])
     $("room-controls").addEventListener(type, event => {
@@ -19816,4 +19844,4 @@ window.FlowerDemoData = {
       if (["door-1", "gift-1"].includes(event.target.closest("[data-room-action]")?.dataset.roomAction))
         ReindeerGame.preload(1).catch(() => {});
     });
-})();
+};

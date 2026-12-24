@@ -9,6 +9,9 @@
  const tier=side<=1200||short<=560?"phone":side*scale>2050?"large":"normal";
  const sets=AdventSets;
  const jobs=[...sets.common,...sets[tier],...(tier==="phone"?[]:sets.wide)];
+ // Порядок относится только к подготовке. Вход ждёт все пакеты.
+ const pending=new Set(jobs.filter(j=>j.boot));
+ jobs.sort((a,b)=>Number(!!b.boot)-Number(!!a.boot));
  const total=jobs.reduce((s,b)=>s+b.bytes,0);
  const urls=new Map(),sounds=new Map();
  const key=f=>f.replace(/\/bank-10\/(film-[\w-]+?)-(960|1600|2560)(-v2)?\.webp$/,"/bank-10/$1.webp")
@@ -26,13 +29,17 @@
    const pct=Math.floor(960*bytes/total);
    if(!stopped&&pct>last){last=pct;send("package-progress",{fraction:pct/1000})}
  };
+ function bytesOf(b64){
+   if(typeof Uint8Array.fromBase64==="function")return Uint8Array.fromBase64(b64);
+   const raw=atob(b64),data=new Uint8Array(raw.length);
+   for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);
+   return data;
+ }
  function put(entries){
    for(const [f,type,b64] of entries){
-     if(urls.has(f))throw Error("Повтор "+f);
-     const raw=atob(b64), data=new Uint8Array(raw.length);
-     for(let i=0;i<raw.length;i++)data[i]=raw.charCodeAt(i);
-     const blob=new Blob([data],{type});
-     urls.set(f,URL.createObjectURL(blob));
+     if(urls.has(key(f)))throw Error("Повтор "+f);
+     const blob=new Blob([bytesOf(b64)],{type});
+     urls.set(key(f),URL.createObjectURL(blob));
      if(type==="audio/mpeg")sounds.set(f,blob);
    }
  }
@@ -87,35 +94,50 @@
      document.head.append(el);
    });
  }
- async function prepare(){
-   const local=location.protocol==="file:";
-   const cacheName="advent-sets-"+base.pathname;
-   if(!local)try{cache=await caches.open(cacheName)}catch{}
-   if(local)window.AdventPackage=put;
-   progress();
-   let next=0;
-   await Promise.all(Array.from({length:local?2:4},async()=>{
-     while(next<jobs.length&&!stopped){
-       const job=jobs[next++];
-       if(local)await script(job.file);else put(await request(job));
-       job.loaded=job.bytes;finished++;progress();
-     }
-   }));
-   if(finished!==jobs.length)throw Error("Не все ресурсы готовы");
-   delete window.AdventPackage;
-   window.AdventFiles={get,tier,sound:key=>sounds.get(key),count:urls.size};
+ async function prepareScene(){
+   window.AdventFiles={get,tier,sound:key=>sounds.get(key),get count(){return urls.size}};
    for(const [name,f] of Object.entries(sets.css))
      document.documentElement.style.setProperty(name,'url("'+get(f)+'")');
    if(document.fonts&&window.FontFace){
      const font=new FontFace("Montserrat",'url("'+get("assets/fonts/Montserrat-Variable.woff")+'")',{weight:"100 900"});
      await font.load();document.fonts.add(font);
    }
+   await script(source);
+   if(typeof window.AdventStart!=="function")throw Error("Нет модуля запуска");
+   await Promise.all([AdventRoomArt.prepare(),ReindeerGame.preload(2)]);
+ }
+ async function prepare(){
+   const local=location.protocol==="file:";
+   const cacheName="advent-sets-"+base.pathname;
+   if(!local)try{cache=await caches.open(cacheName)}catch{}
+   if(local)window.AdventPackage=put;
+   progress();
+   let next=0,scene;
+   try{
+     await Promise.all(Array.from({length:local?2:4},async()=>{
+       while(next<jobs.length&&!stopped){
+         const job=jobs[next++];
+         if(local)await script(job.file);else put(await request(job));
+         job.loaded=job.bytes;finished++;progress();
+         pending.delete(job);
+         if(!pending.size&&!scene){
+           scene=prepareScene();
+           // Ошибка может прийти до завершения других запросов.
+           scene.catch(()=>{stopped=true});
+         }
+       }
+     }));
+     await scene;
+   }finally{
+     if(local)delete window.AdventPackage;
+   }
+   if(!scene||finished!==jobs.length||urls.size!==sets.count)throw Error("Не все ресурсы готовы");
    if(cache){
      const valid=new Set(Object.values(sets).filter(Array.isArray).flat().map(j=>new URL(j.file,base).href));
      cache.keys().then(keys=>Promise.all(keys.filter(k=>!valid.has(k.url)).map(k=>cache.delete(k)))).catch(()=>{});
    }
-   await script(source);
-   if(!window.AdventApp)throw Error("Курс не запущен");
+   window.AdventStart();
+   window.AdventInitialReady=Promise.resolve(AdventMedia.allowMusic());
    await window.AdventInitialReady;
    send("package-progress",{fraction:1});
    send("ready");
