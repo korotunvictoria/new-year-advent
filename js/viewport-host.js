@@ -37,7 +37,11 @@
     clearTimeout(timeout);
     const restore=document.activeElement===loading||document.activeElement===retry;
     frame.inert=false;loading.hidden=true;retry.hidden=true;
-    if(restore)frame.focus({preventScroll:true});
+    if(restore){
+      frame.focus({preventScroll:true});
+      // При медленном повороте inert временно снимает фокус внутри iframe.
+      frame.contentWindow?.postMessage({channel,type:"viewer-restored"},"*");
+    }
   }
   function watch(){
     clearTimeout(timeout);
